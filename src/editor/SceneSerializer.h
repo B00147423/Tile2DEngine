@@ -1,9 +1,10 @@
 #pragma once
 #include <string>
 #include <fstream>
-#include "Scene.h"
+#include "Entity.h"
 #include <nlohmann/json.hpp>
 #include <iostream>
+
 using json = nlohmann::json;
 class SceneSerializer {
 public:
