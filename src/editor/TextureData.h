@@ -1,7 +1,8 @@
 #pragma once
-
 #include <vector>
 #include <string>
+#include "../../vendor/stb_image.h"
+#include <iostream>
 
 struct TextureData {
     int width = 0;

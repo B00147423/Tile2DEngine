@@ -1,45 +1,60 @@
 #pragma once
 
 #include "EditorImguiModules.h"
-#include <vector>
-#include <string>
+#include "../Entity.h"
 
-// AssetModule.h
-#include "../AssetManager.h"
+#include <map>
+#include <string>
+#include <vector>
 
 struct AssetModule : public EditorImguiModules<AssetModule> {
     std::vector<std::string>& assetList;
     std::string& selectedType;
 
-    AssetModule(std::vector<std::string>& assets, std::string& selected)
-        : assetList(assets), selectedType(selected) {
-    }
+    // Sprite name -> drawing information.
+    std::map<std::string, SpriteDefinition>& sprites;
 
-    void renderImpl() {
-        ImGui::Text("Assets");
-        ImGui::Separator();
-        if (ImGui::BeginChild("AssetsScroll", ImVec2(0, 250), true)) {
-            const int iconsPerRow = 4;
-            int count = 0;
-            for (auto& asset : assetList) {
-                std::string path = "src/assets/" + asset + ".png";
-                GLuint texID = AssetManager::GetGPUHandle(path);
-                if (texID == 0) continue;
+    bool paintSelection = true;
+    SpriteDefinition draft;
+    char spriteName[128] = "new_sprite";
+    std::string message;
 
-                ImGui::PushID(asset.c_str());
-                if (ImGui::ImageButton(
-                    (std::string("##") + asset).c_str(),
-                    (ImTextureID)(intptr_t)texID,
-                    ImVec2(48, 48),
-                    ImVec2(0, 1),  // top-left
-                    ImVec2(1, 0)   // bottom-right
-                )) {
-                    selectedType = asset;
-                }
-                if (++count % iconsPerRow != 0) ImGui::SameLine();
-                ImGui::PopID();
-            }
-            ImGui::EndChild();
-        }
-    }
+    float previewZoom = 2.0f;
+    int sliceWidth = 16;
+    int sliceHeight = 16;
+    bool gridSelection = true;
+    int gridOffsetX = 0;
+    int gridOffsetY = 0;
+    int gridSpacingX = 0;
+    int gridSpacingY = 0;
+
+    // Number of complete tiles after the sheet's outer margin.
+    static int tileCount(int length, int offset, int tileSize, int spacing);
+
+    // Locate complete grid tiles wholly contained in a selected interval.
+    static void tileRange(int start, int length, int imageLength,
+        int offset, int tileSize, int spacing, int& first, int& count);
+
+    bool selecting = false;
+    int selectionStartX = 0;
+    int selectionStartY = 0;
+
+    AssetModule(
+        std::vector<std::string>& assets,
+        std::string& selected
+    );
+
+    bool valid(const SpriteDefinition& s) const;
+
+    // Call once after the existing textures have loaded.
+    void initialise();
+
+    bool saveDefinitions();
+    void renderDeleteControl();
+
+    void chooseTexture(const std::string& name);
+
+    void renderImpl();
+
+    void renderEditorWindow();
 };

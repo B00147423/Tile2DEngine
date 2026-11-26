@@ -1,6 +1,4 @@
 #include "TextureData.h"
-#include "../../vendor/stb_image.h"
-#include <iostream>
 
 bool TextureData::LoadFromFile(const std::string& path) {
     stbi_set_flip_vertically_on_load(true);
