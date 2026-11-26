@@ -1,6 +1,4 @@
 #pragma once
-#ifndef GAME_HPP
-#define GAME_HPP
 
 // Core
 #include <iostream>
@@ -34,33 +32,40 @@ namespace fs = std::filesystem;
 
 // Your data types (clean!)
 #include "Entity.h"
-#include "GridSettings.h"
-#include "Scene.h"
 #include "Shader.h"
+#include "SceneSerializer.h"
+#include "AssetManager.h"
 #include "./Editor_Imgui/GridModule.h"
 #include "./Editor_Imgui/CameraModule.h"
 #include "./Editor_Imgui/AssetModule.h"
 #include "./Editor_Imgui/LayerModule.h"
-
+#include "../SpriteRenderer.h"
+#include <queue>
+#include <utility>
 class Editor {
 public:
 
     GridModule grid{ cellWidth, cellHeight };
-    CameraModule camera{ gameViewWidth, gameViewHeight };
+    CameraModule camera{gameViewWidth, gameViewHeight, cellWidth, cellHeight };
     AssetModule assets{ assetList, selectedType };
     LayerModule layers{ placementLayer };
 
-    explicit Editor(Window& window);
-    
+    Editor(Window& window, SpriteRenderer& renderer,
+        const std::vector<std::string>& textureNames);
+
     ~Editor();
-    void run();
+    bool update();
+    void render();
+    void setActive(bool active);
+    const std::string& getMainScenePath() const { return mainScenePath; }
+    void setPlayMessage(const std::string& message) { playMessage = message; }
 private:
     // Camera
     Camera m_camera;
     // Window and rendering
     Window& m_window;
     Shader m_gridShader;
-    Shader m_spriteShader;
+    SpriteRenderer& m_renderer;
 
     //Accessed by ImGui via member functions
     int windowWidth = 1280;
@@ -71,14 +76,42 @@ private:
     float cellWidth = 16.0f;
     float cellHeight = 16.0f;
     int placementLayer = 0;
+    bool placeObjectAtBase = true;
     float gameViewWidth = 2000.0f;
     float gameViewHeight = 720.0f;
-    static constexpr int kLeftPanelWidth = 320;
+    ImVec2 sceneOrigin{};
+    ImVec2 sceneSize{};
+    bool sceneHovered = false;
+    bool sceneVisible = false;
+    bool resetLayout = false;
+    GLuint sceneFramebuffer = 0;
+    GLuint sceneTexture = 0;
+    int scenePixelWidth = 0;
+    int scenePixelHeight = 0;
+    void renderScenePanel();
+    void processViewportInput();
 
+
+	// Rendering state for sprite drawing
+    PaintTool paintTool = PaintTool::Brush;
+    int brushSize = 1;
+    std::vector<TerrainAction> undoStack;
+    std::vector<TerrainAction> redoStack;
+    TerrainAction currentAction;
+    bool paintingStroke = false;
+
+    int strokeButton = -1;
+    bool draggingRectangle = false;
+
+    int rectangleStartColumn = 0;
+    int rectangleStartRow = 0;
+
+    int rectangleEndColumn = 0;
+    int rectangleEndRow = 0;
+
+    //
     std::vector<float> gridVertices;
     std::vector<float> boxVertices;
-    GLuint m_quadVAO = 0, m_quadVBO = 0, m_EBO = 0;
-    GLuint lastTextureID = 0;
     // Grid rendering
     GLuint gridVAO = 0;
     GLuint gridVBO = 0;
@@ -89,19 +122,18 @@ private:
     GLint uProjectionLoc = -1;
     GLint uGridColorLoc = -1;
 
-    // Sprite shader MVP uniform
-    GLint uMVPLoc = -1;
-
     // Flags
     bool gridBuffersInitialized = false;
     bool entitiesNeedSorting = true;
     // Scene state
     Scene currentScene;
+    bool inputActive = true;
+    std::string mainScenePath;
+    std::string playMessage;
+    void setMainScene();
     std::vector<std::string> assetList;
     std::string selectedType = "";
-    
-    // Cache texture paths per entity type to avoid string concatenation every frame
-    std::unordered_map<std::string, std::string> cachedTexturePaths;
+
 
     // Input state
     bool isPanning = false;
@@ -112,24 +144,36 @@ private:
     static void staticMouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
     static void staticCursorPosCallback(GLFWwindow* window, double xpos, double ypos);
 
-    void handleScroll(double xoffset, double yoffset);
-    void handleMouseButton(int button, int action, int mods);
-    void handleCursorPos(double xpos, double ypos);
     void setupCallbacks();
-    void initImGui();
-    void shutdownImGui();
     void renderImGuiPanel();
     void initGridBuffers();
     void processInput();
     void handleEntityPlacement();
+
     glm::vec2 getMouseWorldPosition();
+
     void drawInfiniteGrid();
-    void drawEntities();    
+    void drawEntities();
+    bool getPlacementCell(int& column, int& row);
+
+    void drawPlacementPreview();
+    void placeTile(int column, int row);
     void newScene(const std::string& name);
     void saveScene(const std::string& path);
     void loadScene(const std::string& path);
     void openSceneDialog();
     void saveSceneDialog();
-};
+    void paintTerrain(int column, int row, TerrainType type);
+    void paintBrush(int column, int row, TerrainType type);
+    void floodFill(int column, int row, TerrainType type);
 
-#endif
+    bool syncTerrainSize();
+    void resetTerrainHistory();
+    void beginTerrainAction();
+    void endTerrainAction();
+
+    void undoTerrain();
+    void redoTerrain();
+    TerrainCell* getTerrainCell(int column, int row);
+    CellBounds getRectangleBounds() const;
+};
