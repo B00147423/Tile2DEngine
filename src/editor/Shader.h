@@ -1,6 +1,11 @@
 #pragma once
 #include <string>
 #include <glm/glm.hpp>
+#include <fstream>
+#include <sstream>
+#include <iostream>
+#include <glad/glad.h>
+#include <glm/gtc/type_ptr.hpp>
 
 class Shader {
 public:

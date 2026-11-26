@@ -1,9 +1,4 @@
 #include "Shader.h"
-#include <fstream>
-#include <sstream>
-#include <iostream>
-#include <glad/glad.h>
-#include <glm/gtc/type_ptr.hpp>
 
 std::string Shader::loadFile(const std::string& path) {
     std::ifstream file(path);

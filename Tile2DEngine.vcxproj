@@ -73,6 +73,7 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
+      <ForceSynchronousPDBWrites>true</ForceSynchronousPDBWrites>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -85,6 +86,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
+      <ForceSynchronousPDBWrites>true</ForceSynchronousPDBWrites>
       <WarningLevel>Level3</WarningLevel>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -99,20 +101,24 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
+      <ForceSynchronousPDBWrites>true</ForceSynchronousPDBWrites>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)vendor;$(ProjectDir)vendor\imgui;$(ProjectDir)vendor\ImGuizmo;$(ProjectDir)vendor\aselib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)vendor;$(ProjectDir)vendor\imgui;$(ProjectDir)vendor\ImGuizmo;$(ProjectDir)vendor\aselib;C:\vcpkg\installed\x64-windows\include;$(ProjectDir)vendor\glad\include;$(ProjectDir)vendor\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\vcpkg\installed\x64-windows\lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opengl32.lib;glfw3dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
+      <ForceSynchronousPDBWrites>true</ForceSynchronousPDBWrites>
       <WarningLevel>Level3</WarningLevel>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
@@ -126,7 +132,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\game\Game.h" />
+    <ClInclude Include="src\SpriteRenderer.h" />
     <ClInclude Include="src\camera.h" />
+    <ClInclude Include="src\Application.h" />
     <ClInclude Include="src\editor\Editor.h" />
     <ClInclude Include="src\editor\Editor_Imgui\AssetModule.h" />
     <ClInclude Include="src\editor\Editor_Imgui\CameraModule.h" />
@@ -134,8 +143,6 @@
     <ClInclude Include="src\editor\Editor_Imgui\GridModule.h" />
     <ClInclude Include="src\editor\Editor_Imgui\LayerModule.h" />
     <ClInclude Include="src\editor\Entity.h" />
-    <ClInclude Include="src\editor\GridSettings.h" />
-    <ClInclude Include="src\editor\Scene.h" />
     <ClInclude Include="src\editor\SceneSerializer.h" />
     <ClInclude Include="src\editor\Shader.h" />
     <ClInclude Include="src\editor\TextureData.h" />
@@ -147,10 +154,14 @@
     <ClInclude Include="vendor\stb_image.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\game\Game.cpp" />
+    <ClCompile Include="src\SpriteRenderer.cpp" />
     <ClCompile Include="src\camera.cpp" />
+    <ClCompile Include="src\Application.cpp" />
     <ClCompile Include="src\editor\AssetManager.cpp" />
     <ClCompile Include="src\editor\Editor.cpp" />
     <ClCompile Include="src\editor\Editor_Imgui\Editor_ImGui.cpp" />
+    <ClCompile Include="src\editor\Editor_Imgui\AssetModule.cpp" />
     <ClCompile Include="src\editor\Editor_Input.cpp" />
     <ClCompile Include="src\editor\Editor_Render.cpp" />
     <ClCompile Include="src\editor\Editor_Scene.cpp" />
@@ -161,6 +172,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\stb_impl.cpp" />
     <ClCompile Include="src\window.cpp" />
+    <ClCompile Include="vendor\glad\src\glad.c" />
     <ClCompile Include="vendor\ImGuizmo\ImGuizmo.cpp" />
     <ClCompile Include="vendor\imgui\backends\imgui_impl_glfw.cpp" />
     <ClCompile Include="vendor\imgui\backends\imgui_impl_opengl3.cpp" />
