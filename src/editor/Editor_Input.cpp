@@ -1,5 +1,4 @@
 #include "Editor.h"
-
 CellBounds Editor::getRectangleBounds() const
 {
     return {
@@ -11,151 +10,170 @@ CellBounds Editor::getRectangleBounds() const
 }
 
 void Editor::placeTile(int column, int row){
-	if (selectedType.empty()) return;
+    if (selectedType.empty()) return;
 
     const auto sprite = assets.sprites.find(selectedType);
 
-	if (sprite == assets.sprites.end() ||
-		!assets.valid(sprite->second)) {
-		return;
-	}
+    if (sprite == assets.sprites.end() ||
+        !assets.valid(sprite->second)) {
+        return;
+    }
 
-	const auto existing = std::find_if(
-		currentScene.entities.begin(),
-		currentScene.entities.end(),
-		[&](const Entity& entity) {
-			return
-				entity.gridX == column &&
-				entity.gridY == row &&
-				entity.layer == placementLayer;
-		}
-	);
+    const auto existing = std::find_if(
+        currentScene.entities.begin(),
+        currentScene.entities.end(),
+        [&](const Entity& entity) {
+            return
+                entity.gridX == column &&
+                entity.gridY == row &&
+                entity.layer == placementLayer;
+        }
+    );
 
-	if (existing != currentScene.entities.end()) {
+    if (existing != currentScene.entities.end()) {
+        if (existing->type == selectedType &&
+            existing->baseCentered == placeObjectAtBase) return;
+
+        recordObjectBeforeChange(existing->id);
         // Replace the existing entity's sprite.
         existing->type = selectedType;
         existing->baseCentered = placeObjectAtBase;
         return;
-	}
+    }
 
-	Entity entity{};
-	entity.id = currentScene.nextEntityId++;
-	entity.type = selectedType;
-	entity.gridX = column;
-	entity.gridY = row;
-	entity.layer = placementLayer;
+    Entity entity{};
+    entity.id = currentScene.nextEntityId++;
+    entity.type = selectedType;
+    entity.gridX = column;
+    entity.gridY = row;
+    entity.layer = placementLayer;
     entity.baseCentered = placeObjectAtBase;
 
-	currentScene.entities.push_back(entity);
-	entitiesNeedSorting = true;
+    recordObjectBeforeChange(entity.id);
+    currentScene.entities.push_back(entity);
+    entitiesNeedSorting = true;
 }
 
-/*
-this function handles the placement of entities in the scene based on user input.
-It checks for mouse clicks and drags to place or remove entities on the grid. It also supports
-rectangle fill mode, allowing users to place multiple entities in a rectangular area
-by dragging the mouse. The function ensures that entities are only placed
-if they do not already exist at the specified grid coordinates and layer.
-*/
-
+// Route scene input to the active tool.
 void Editor::handleEntityPlacement() {
+    if (recordingObjects && !ImGui::IsMouseDown(0))
+        commitObjectHistoryAction();
+
+    if (editorMode != EditorMode::Paint) {
+        commitObjectHistoryAction();
+        commitTerrainHistoryAction();
+        draggingRectangle = false;
+        handleSelection();
+        return;
+    }
     if (paintingStroke && (strokeButton < 0 || !ImGui::IsMouseDown(strokeButton)))
-        endTerrainAction();
+        commitTerrainHistoryAction();
+
     const auto sprite = assets.sprites.find(selectedType);
     const bool terrain = sprite != assets.sprites.end() &&
         assets.valid(sprite->second) && sprite->second.terrainType != TerrainType::Empty;
     const TerrainType type = terrain ? sprite->second.terrainType : TerrainType::Empty;
     int column = 0, row = 0;
     const bool overScene = getPlacementCell(column, row);
+
+    // Process releases and cancellation even when the mouse leaves the scene.
     if (paintTool == PaintTool::Rectangle) {
-        if (overScene && (ImGui::IsMouseClicked(0) || ImGui::IsMouseClicked(1))) {
-            draggingRectangle = true;
-            strokeButton = ImGui::IsMouseClicked(1) ? 1 : 0;
-            rectangleStartColumn = rectangleEndColumn = column;
-            rectangleStartRow = rectangleEndRow = row;
-        }
-        if (draggingRectangle && overScene) {
-            rectangleEndColumn = column;
-            rectangleEndRow = row;
-        }
-        if (ImGui::IsKeyPressed(ImGuiKey_Escape, false)) draggingRectangle = false;
-        if (draggingRectangle && ImGui::IsMouseReleased(strokeButton)) {
-            draggingRectangle = false;
-            if (overScene) {
-                auto bounds = getRectangleBounds();
-                const bool erase = strokeButton == 1;
-                beginTerrainAction();
-                if (terrain) {
-                    const auto world = currentScene.terrainBounds();
-                    bounds.left = std::max(bounds.left, world.left);
-                    bounds.right = std::min(bounds.right, world.right);
-                    bounds.bottom = std::max(bounds.bottom, world.bottom);
-                    bounds.top = std::min(bounds.top, world.top);
-                }
-                for (int y = bounds.bottom; y <= bounds.top; ++y)
-                    for (int x = bounds.left; x <= bounds.right; ++x) {
-                        if (terrain) paintTerrain(x, y, erase ? TerrainType::Empty : type);
-                        else if (erase) {
-                            std::erase_if(currentScene.entities, [&](const Entity& e) {
-                                return e.gridX == x && e.gridY == y && e.layer == placementLayer;
-                            });
-                            entitiesNeedSorting = true;
-                        }
-                        else placeTile(x, y);
-                    }
-                endTerrainAction();
-            }
-        }
+        handleRectangleTool(column, row, overScene, terrain, type);
         return;
     }
     if (!overScene) return;
+
     const bool erase = ImGui::IsMouseDown(1) || ImGui::IsMouseClicked(1);
-    if (erase && !terrain) {
-        const auto existing = std::find_if(currentScene.entities.begin(), currentScene.entities.end(),
-            [&](const Entity& e) { return e.gridX == column && e.gridY == row && e.layer == placementLayer; });
-        if (existing != currentScene.entities.end()) {
-            currentScene.entities.erase(existing);
-            entitiesNeedSorting = true;
+    if (terrain)
+        handleTerrainTool(column, row, erase, type);
+    else
+        handleObjectTool(column, row, erase);
+}
+void Editor::handleRectangleTool(int column, int row, bool overScene,
+    bool terrain, TerrainType type) {
+    if (overScene && (ImGui::IsMouseClicked(0) || ImGui::IsMouseClicked(1))) {
+        draggingRectangle = true;
+        strokeButton = ImGui::IsMouseClicked(1) ? 1 : 0;
+        rectangleStartColumn = rectangleEndColumn = column;
+        rectangleStartRow = rectangleEndRow = row;
+    }
+    if (draggingRectangle && overScene) {
+        rectangleEndColumn = column;
+        rectangleEndRow = row;
+    }
+    if (ImGui::IsKeyPressed(ImGuiKey_Escape, false)) draggingRectangle = false;
+    if (draggingRectangle && ImGui::IsMouseReleased(strokeButton)) {
+        draggingRectangle = false;
+        if (overScene) {
+            auto bounds = getRectangleBounds();
+            const bool erase = strokeButton == 1;
+            beginTerrainHistoryAction();
+            if (terrain) {
+                const auto world = currentScene.terrainBounds();
+                bounds.left = std::max(bounds.left, world.left);
+                bounds.right = std::min(bounds.right, world.right);
+                bounds.bottom = std::max(bounds.bottom, world.bottom);
+                bounds.top = std::min(bounds.top, world.top);
+            }
+            if (!terrain && erase) {
+                std::vector<int> ids;
+                for (const auto& entity : currentScene.entities) {
+                    if (entity.layer == placementLayer &&
+                        entity.gridX >= bounds.left && entity.gridX <= bounds.right &&
+                        entity.gridY >= bounds.bottom && entity.gridY <= bounds.top)
+                        ids.push_back(entity.id);
+                }
+                eraseObjectsByIds(ids);
+            } else {
+                for (int y = bounds.bottom; y <= bounds.top; ++y)
+                    for (int x = bounds.left; x <= bounds.right; ++x) {
+                        if (terrain) paintTerrain(x, y, erase ? TerrainType::Empty : type);
+                        else placeTile(x, y);
+                    }
+            }
+            commitTerrainHistoryAction();
+            commitObjectHistoryAction();
         }
-        // Consume the entire object erase gesture, including frames after the
-        // object is gone, so holding right-click never reaches the ground below.
+    }
+}
+
+void Editor::handleObjectTool(int column, int row, bool erase) {
+    if (erase) {
+        if (!ImGui::IsMouseClicked(1)) return;
+        const int id = findObjectAtWorldPoint(getMouseWorldPosition());
+        if (id != 0) {
+            commitObjectHistoryAction();
+            eraseObjectsByIds({id});
+            commitObjectHistoryAction();
+        }
         return;
     }
-    if (terrain) {
-        const int button = erase ? 1 : 0;
-        const TerrainType target = erase ? TerrainType::Empty : type;
-        if (paintTool == PaintTool::Bucket) {
-            if (ImGui::IsMouseClicked(button)) {
-                beginTerrainAction();
-                floodFill(column, row, target);
-                endTerrainAction();
-            }
-        } else {
-            if (ImGui::IsMouseClicked(button)) {
-                endTerrainAction();
-                beginTerrainAction();
-                paintingStroke = true;
-                strokeButton = button;
-            }
-            if (paintingStroke && strokeButton == button &&
-                (ImGui::IsMouseDown(button) || ImGui::IsMouseClicked(button)))
-                paintBrush(column, row, target);
-        }
-    } else if (ImGui::IsMouseDown(0) || ImGui::IsMouseClicked(0)) {
+
+    if (ImGui::IsMouseDown(0) || ImGui::IsMouseClicked(0)) {
         placeTile(column, row);
     }
 }
 
-void Editor::processInput() {
-    GLFWwindow* handle = m_window.getHandle();
-    const float moveSpeed = 10.0f * zoom;
-
-    if (glfwGetKey(handle, GLFW_KEY_W) == GLFW_PRESS) cameraY += moveSpeed;
-    if (glfwGetKey(handle, GLFW_KEY_S) == GLFW_PRESS) cameraY -= moveSpeed;
-    if (glfwGetKey(handle, GLFW_KEY_A) == GLFW_PRESS) cameraX -= moveSpeed;
-    if (glfwGetKey(handle, GLFW_KEY_D) == GLFW_PRESS) cameraX += moveSpeed;
-
-    m_camera.setPosition(cameraX, cameraY);
+void Editor::handleTerrainTool(int column, int row, bool erase, TerrainType type) {
+    const int button = erase ? 1 : 0;
+    const TerrainType target = erase ? TerrainType::Empty : type;
+    if (paintTool == PaintTool::Bucket) {
+        if (ImGui::IsMouseClicked(button)) {
+            beginTerrainHistoryAction();
+            floodFill(column, row, target);
+            commitTerrainHistoryAction();
+        }
+    } else {
+        if (ImGui::IsMouseClicked(button)) {
+            commitTerrainHistoryAction();
+            beginTerrainHistoryAction();
+            paintingStroke = true;
+            strokeButton = button;
+        }
+        if (paintingStroke && strokeButton == button &&
+            (ImGui::IsMouseDown(button) || ImGui::IsMouseClicked(button)))
+            paintBrush(column, row, target);
+    }
 }
 
 glm::vec2 Editor::getMouseWorldPosition() {
@@ -220,7 +238,6 @@ bool Editor::getPlacementCell(int& column, int& row) {
     return true;
 }
 
-
 TerrainCell* Editor::getTerrainCell(int column, int row) {
     return currentScene.terrainCell(column, row);
 }
@@ -268,7 +285,6 @@ void Editor::paintBrush(int column, int row, TerrainType type)
         }
     }
 }
-
 
 void Editor::floodFill(int column, int row, TerrainType type)
 {
@@ -320,65 +336,4 @@ void Editor::floodFill(int column, int row, TerrainType type)
         cells.push({ x, y + 1 });
         cells.push({ x, y - 1 });
     }
-}
-
-void Editor::beginTerrainAction()
-{
-    currentAction.clear();
-}
-
-void Editor::endTerrainAction()
-{
-    paintingStroke = false;
-    strokeButton = -1;
-    if (currentAction.empty())
-        return;
-
-    undoStack.push_back(std::move(currentAction));
-    currentAction.clear();
-    redoStack.clear();
-}
-
-
-void Editor::undoTerrain()
-{
-    endTerrainAction();
-    if (undoStack.empty())
-        return;
-
-    TerrainAction action = std::move(undoStack.back());
-    undoStack.pop_back();
-
-    for (auto it = action.rbegin();
-        it != action.rend(); ++it) {
-
-        TerrainCell* cell =
-            getTerrainCell(it->column, it->row);
-
-        if (cell)
-            *cell = it->before;
-    }
-
-    redoStack.push_back(std::move(action));
-}
-
-void Editor::redoTerrain()
-{
-    endTerrainAction();
-    if (redoStack.empty())
-        return;
-
-    TerrainAction action = std::move(redoStack.back());
-    redoStack.pop_back();
-
-    for (const auto& change : action) {
-
-        TerrainCell* cell =
-            getTerrainCell(change.column, change.row);
-
-        if (cell)
-            *cell = change.after;
-    }
-
-    undoStack.push_back(std::move(action));
 }

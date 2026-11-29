@@ -114,6 +114,7 @@ bool Editor::update() {
     renderScenePanel();
     processViewportInput();
     handleEntityPlacement();
+    handleEditorShortcuts();
     return requestPlay;
 }
 
@@ -127,11 +128,15 @@ void Editor::render() {
     drawInfiniteGrid();
     drawEntities();
     drawPlacementPreview();
+    drawSelectionHighlight();
+    drawSelectionBox();
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 }
 
 void Editor::setActive(bool active) {
-    endTerrainAction();
+    commitObjectHistoryAction();
+    commitTerrainHistoryAction();
+    draggingSelection = false;
     inputActive = active;
     isPanning = false;
     draggingRectangle = false;

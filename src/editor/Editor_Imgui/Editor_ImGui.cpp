@@ -45,7 +45,20 @@ void Editor::renderImGuiPanel() {
         camera.render();
     }
     syncTerrainSize();
+    ImGui::TextUnformatted("Editor mode");
+    int selectedMode = static_cast<int>(editorMode);
+    ImGui::RadioButton("Paint", &selectedMode, static_cast<int>(EditorMode::Paint));
+    ImGui::SameLine();
+    ImGui::RadioButton("Select", &selectedMode, static_cast<int>(EditorMode::Select));
+    if (selectedMode != static_cast<int>(editorMode)) {
+        commitObjectHistoryAction();
+        commitTerrainHistoryAction();
+        draggingSelection = false;
+        draggingRectangle = false;
+        editorMode = static_cast<EditorMode>(selectedMode);
+    }
     layers.render();
+    ImGui::BeginDisabled(editorMode != EditorMode::Paint);
     ImGui::Checkbox("Place objects by bottom centre", &placeObjectAtBase);
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("Place the object's base in the hovered tile.\nTurn off to use its saved sprite pivot. Terrain is unchanged.");
@@ -63,7 +76,8 @@ void Editor::renderImGuiPanel() {
     int selectedTool = static_cast<int>(paintTool);
 
     if (ImGui::Combo("Paint Tool", &selectedTool, toolNames, 3)) {
-        endTerrainAction();
+        commitObjectHistoryAction();
+        commitTerrainHistoryAction();
         paintTool = static_cast<PaintTool>(selectedTool);
         draggingRectangle = false;
     }
@@ -72,14 +86,16 @@ void Editor::renderImGuiPanel() {
         ImGui::SliderInt("Brush Size", &brushSize, 1, 9);
     }
 
+    ImGui::EndDisabled();
+
     if (ImGui::Button("Undo")) {
-        undoTerrain();
+        undoLastAction();
     }
 
     ImGui::SameLine();
 
     if (ImGui::Button("Redo")) {
-        redoTerrain();
+        redoLastAction();
     }
     // Save/Open dialogs
     openSceneDialog();

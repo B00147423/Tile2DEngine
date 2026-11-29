@@ -2,7 +2,8 @@
 #include "SceneSerializer.h"
 #include <cmath>
 void Editor::newScene(const std::string& name) {
-    resetTerrainHistory();
+    clearEditHistory();
+    selectedEntityIds.clear();
     currentScene = Scene{};
     currentScene.path.clear();
     currentScene.name = name;
@@ -69,7 +70,8 @@ void Editor::loadScene(const std::string& path) {
         return;
     }
 
-    resetTerrainHistory();
+    clearEditHistory();
+    selectedEntityIds.clear();
     currentScene = std::move(loaded);
     currentScene.path = path;
 
@@ -109,20 +111,11 @@ bool Editor::syncTerrainSize() {
         currentScene.terrain.size() != static_cast<size_t>(columns * rows)) {
         if (!currentScene.resizeTerrain(static_cast<int>(columns), static_cast<int>(rows)))
             return false;
-        resetTerrainHistory();
+        clearEditHistory();
     }
     currentScene.grid.cellWidth = cellWidth;
     currentScene.grid.cellHeight = cellHeight;
     currentScene.gameViewWidth = gameViewWidth;
     currentScene.gameViewHeight = gameViewHeight;
     return true;
-}
-
-void Editor::resetTerrainHistory() {
-    undoStack.clear();
-    redoStack.clear();
-    currentAction.clear();
-    paintingStroke = false;
-    strokeButton = -1;
-    draggingRectangle = false;
 }

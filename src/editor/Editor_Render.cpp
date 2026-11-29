@@ -43,50 +43,28 @@ void Editor::drawInfiniteGrid() {
         gridVertices.push_back(right); gridVertices.push_back(y);
     }
 
-
     // Upload grid
     glBindVertexArray(gridVAO);
     glBindBuffer(GL_ARRAY_BUFFER, gridVBO);
     glBufferData(GL_ARRAY_BUFFER,gridVertices.size() * sizeof(float), gridVertices.data(), GL_DYNAMIC_DRAW);
 
     glUniform3f(uGridColorLoc, 0.35f, 0.35f, 0.35f);
-    glDrawArrays(GL_LINES, 0, gridVertices.size() / 2);
-
-
-    // Draw red camera box
-    boxVertices.clear();
-    boxVertices.reserve(16);
-
+    glDrawArrays(GL_LINES, 0, static_cast<GLsizei>(gridVertices.size() / 2));
 
     const auto bounds = currentScene.terrainBounds();
-    const float x0 = bounds.left * cellWidth;
-    const float x1 = (bounds.right + 1.0f) * cellWidth;
-    const float y0 = bounds.bottom * cellHeight;
-    const float y1 = (bounds.top + 1.0f) * cellHeight;
-    boxVertices = {x0, y0, x1, y0, x1, y0, x1, y1,
-        x1, y1, x0, y1, x0, y1, x0, y0};
-
-    glBindVertexArray(boxVAO);
-    glBindBuffer(GL_ARRAY_BUFFER, boxVBO);
-    glBufferData(GL_ARRAY_BUFFER, boxVertices.size() * sizeof(float), boxVertices.data(), GL_STATIC_DRAW);
-
-    glUniform3f(uGridColorLoc, 1.0f, 0.2f, 0.2f);
-    glDrawArrays(GL_LINES, 0, boxVertices.size() / 2);
+    drawOutlineRectangle({bounds.left * cellWidth, (bounds.right + 1.0f) * cellWidth,
+        bounds.bottom * cellHeight, (bounds.top + 1.0f) * cellHeight}, {1.0f, 0.2f, 0.2f});
 }
 
 void Editor::drawEntities() {
     glm::mat4 proj = m_camera.getProjection();
 
-    // Sort only when needed
-    if (entitiesNeedSorting) {
-        std::stable_sort(currentScene.entities.begin(), currentScene.entities.end(),
-            entityDrawsBefore);
-        entitiesNeedSorting = false;
-    }
+    sortEntitiesIfNeeded();
 
     Entity preview{};
     const auto selected = assets.sprites.find(selectedType);
-    const bool showObjectPreview = paintTool != PaintTool::Rectangle &&
+    const bool showObjectPreview = editorMode == EditorMode::Paint &&
+        paintTool != PaintTool::Rectangle &&
         selected != assets.sprites.end() &&
         selected->second.terrainType == TerrainType::Empty &&
         getPlacementCell(preview.gridX, preview.gridY);
@@ -97,7 +75,19 @@ void Editor::drawEntities() {
         showObjectPreview ? &preview : nullptr);
 }
 
+void Editor::drawSelectionHighlight() {
+    if (editorMode != EditorMode::Select) return;
+    for (const auto& entity : currentScene.entities) {
+        if (!isEntitySelected(entity.id)) continue;
+        const auto sprite = assets.sprites.find(entity.type);
+        if (sprite == assets.sprites.end() || !assets.valid(sprite->second)) continue;
+        drawOutlineRectangle(getSpriteWorldBounds(entity, sprite->second, cellWidth, cellHeight),
+            {1.0f, 0.85f, 0.1f});
+    }
+}
+
 void Editor::drawPlacementPreview() {
+    if (editorMode != EditorMode::Paint) return;
 
     const auto selected = assets.sprites.find(selectedType);
     const bool terrainBrush = paintTool == PaintTool::Brush &&
@@ -124,39 +114,29 @@ void Editor::drawPlacementPreview() {
             if (bounds.left > bounds.right || bounds.bottom > bounds.top) return;
         }
 
-        const float x0 = bounds.left * cellWidth;
-        const float x1 = (bounds.right + 1.0f) * cellWidth;
-        const float y0 = bounds.bottom * cellHeight;
-        const float y1 = (bounds.top + 1.0f) * cellHeight;
-
-        const float vertices[] = {
-            x0, y0,
-            x1, y0,
-            x1, y1,
-            x0, y1
-        };
-
-        const glm::mat4 projection = m_camera.getProjection();
-
-        m_gridShader.use();
-
-        glUniformMatrix4fv(
-            uProjectionLoc, 1, GL_FALSE,
-            glm::value_ptr(projection)
-        );
-
-        glUniform3f(uGridColorLoc, 1.0f, 0.85f, 0.1f);
-
-        glBindVertexArray(boxVAO);
-        glBindBuffer(GL_ARRAY_BUFFER, boxVBO);
-
-        glBufferData(GL_ARRAY_BUFFER,  sizeof(vertices), vertices, GL_DYNAMIC_DRAW );
-
-        glDrawArrays(GL_LINE_LOOP, 0, 4);
-        return;
+        drawOutlineRectangle({bounds.left * cellWidth, (bounds.right + 1.0f) * cellWidth,
+            bounds.bottom * cellHeight, (bounds.top + 1.0f) * cellHeight}, {1.0f, 0.85f, 0.1f});
     }
-
-
     // Object previews are drawn with the scene so nearer objects occlude them.
 }
 
+void Editor::drawSelectionBox() {
+    if (editorMode != EditorMode::Select || !draggingSelection) return;
+    drawOutlineRectangle({selectionStart.x, selectionEnd.x, selectionStart.y, selectionEnd.y},
+        {0.2f, 0.8f, 1.0f});
+}
+
+void Editor::drawOutlineRectangle(const WorldBounds& bounds, const glm::vec3& colour) {
+    const float vertices[] = {
+        bounds.left, bounds.bottom, bounds.right, bounds.bottom,
+        bounds.right, bounds.top, bounds.left, bounds.top
+    };
+    const glm::mat4 projection = m_camera.getProjection();
+    m_gridShader.use();
+    glUniformMatrix4fv(uProjectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
+    glUniform3f(uGridColorLoc, colour.r, colour.g, colour.b);
+    glBindVertexArray(boxVAO);
+    glBindBuffer(GL_ARRAY_BUFFER, boxVBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_DYNAMIC_DRAW);
+    glDrawArrays(GL_LINE_LOOP, 0, 4);
+}

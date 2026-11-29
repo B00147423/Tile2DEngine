@@ -168,5 +168,7 @@
     <ClInclude Include="src\scene\Scene.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="src\editor\EditorHistory.h"><Filter>Header Files</Filter></ClInclude>
     <ClInclude Include="src\editor\EditorTools.h"><Filter>Header Files</Filter></ClInclude>
+    <ClCompile Include="src\editor\Editor_Selection.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\editor\Editor_History.cpp"><Filter>Source Files</Filter></ClCompile>
   </ItemGroup>
 </Project>

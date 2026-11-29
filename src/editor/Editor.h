@@ -93,13 +93,22 @@ private:
     void renderScenePanel();
     void processViewportInput();
 
-
-	// Rendering state for sprite drawing
+    // Editor tools and history
     PaintTool paintTool = PaintTool::Brush;
+    EditorMode editorMode = EditorMode::Paint;
+    std::vector<int> selectedEntityIds;
+
+    bool draggingSelection = false;
+    glm::vec2 selectionStart{};
+    glm::vec2 selectionEnd{};
+
     int brushSize = 1;
-    std::vector<TerrainAction> undoStack;
-    std::vector<TerrainAction> redoStack;
+    std::vector<EditorAction> undoStack;
+    std::vector<EditorAction> redoStack;
     TerrainAction currentAction;
+    bool recordingObjects = false;
+    std::vector<ObjectChange> pendingObjectChanges;
+    std::unordered_map<int, size_t> pendingObjectIndices;
     bool paintingStroke = false;
 
     int strokeButton = -1;
@@ -111,9 +120,7 @@ private:
     int rectangleEndColumn = 0;
     int rectangleEndRow = 0;
 
-    //
     std::vector<float> gridVertices;
-    std::vector<float> boxVertices;
     // Grid rendering
     GLuint gridVAO = 0;
     GLuint gridVBO = 0;
@@ -136,7 +143,6 @@ private:
     std::vector<std::string> assetList;
     std::string selectedType = "";
 
-
     // Input state
     bool isPanning = false;
     double lastMouseX = 0.0;
@@ -149,8 +155,17 @@ private:
     void setupCallbacks();
     void renderImGuiPanel();
     void initGridBuffers();
-    void processInput();
     void handleEntityPlacement();
+    void sortEntitiesIfNeeded();
+    int findObjectAtWorldPoint(const glm::vec2& point);
+    bool isEntitySelected(int id) const;
+    void eraseObjectsByIds(const std::vector<int>& ids);
+    void handleSelection();
+    void handleSelectionDrag();
+    void handleRectangleTool(int column, int row, bool overScene,
+        bool terrain, TerrainType type);
+    void handleObjectTool(int column, int row, bool erase);
+    void handleTerrainTool(int column, int row, bool erase, TerrainType type);
 
     glm::vec2 getMouseWorldPosition();
 
@@ -159,6 +174,9 @@ private:
     bool getPlacementCell(int& column, int& row);
 
     void drawPlacementPreview();
+    void drawSelectionHighlight();
+    void drawSelectionBox();
+    void drawOutlineRectangle(const WorldBounds& bounds, const glm::vec3& colour);
     void placeTile(int column, int row);
     void newScene(const std::string& name);
     void saveScene(const std::string& path);
@@ -170,12 +188,21 @@ private:
     void floodFill(int column, int row, TerrainType type);
 
     bool syncTerrainSize();
-    void resetTerrainHistory();
-    void beginTerrainAction();
-    void endTerrainAction();
+    // Shared undo/redo history for terrain and object edits.
+    void clearEditHistory();
+    // Begin recording an edit; commit saves the completed edit as one undo step.
+    void beginTerrainHistoryAction();
+    void commitTerrainHistoryAction();
+    void beginObjectHistoryAction();
+    void commitObjectHistoryAction();
+    void recordObjectBeforeChange(int id);
+    void applyHistoryAction(const EditorAction& action, bool undo);
 
-    void undoTerrain();
-    void redoTerrain();
+    void undoLastAction();
+    void redoLastAction();
     TerrainCell* getTerrainCell(int column, int row);
     CellBounds getRectangleBounds() const;
+
+    void deleteSelectedEntities();
+    void handleEditorShortcuts();
 };

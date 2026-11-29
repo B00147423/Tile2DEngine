@@ -198,5 +198,7 @@
     <ClInclude Include="src\scene\Scene.h" />
     <ClInclude Include="src\editor\EditorHistory.h" />
     <ClInclude Include="src\editor\EditorTools.h" />
+    <ClCompile Include="src\editor\Editor_Selection.cpp" />
+    <ClCompile Include="src\editor\Editor_History.cpp" />
   </ItemGroup>
 </Project>
