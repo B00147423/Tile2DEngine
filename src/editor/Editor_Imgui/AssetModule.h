@@ -1,7 +1,7 @@
 #pragma once
 
 #include "EditorImguiModules.h"
-#include "../Entity.h"
+#include "../../scene/SpriteDefinition.h"
 
 #include <map>
 #include <string>

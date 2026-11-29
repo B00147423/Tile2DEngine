@@ -1,7 +1,7 @@
 #pragma once
 
 #include "TextureData.h"
-#include "Entity.h"
+#include "../scene/SpriteDefinition.h"
 #include <map>
 #include <glad/glad.h>
 #include <unordered_map>

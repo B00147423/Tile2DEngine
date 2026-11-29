@@ -1,6 +1,6 @@
 #pragma once
 #include "../camera.h"
-#include "../editor/Entity.h"
+#include "../scene/Scene.h"
 #include <string>
 class SpriteRenderer;
 

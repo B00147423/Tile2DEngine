@@ -142,7 +142,6 @@
     <ClInclude Include="src\editor\Editor_Imgui\EditorImguiModules.h" />
     <ClInclude Include="src\editor\Editor_Imgui\GridModule.h" />
     <ClInclude Include="src\editor\Editor_Imgui\LayerModule.h" />
-    <ClInclude Include="src\editor\Entity.h" />
     <ClInclude Include="src\editor\SceneSerializer.h" />
     <ClInclude Include="src\editor\Shader.h" />
     <ClInclude Include="src\editor\TextureData.h" />
@@ -187,9 +186,17 @@
     <None Include="src\shaders\grid.vert" />
     <None Include="src\shaders\sprite.frag" />
     <None Include="src\shaders\sprite.vert" />
-    <None Include="src\vertexShader.glsl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <ItemGroup>
+    <ClInclude Include="src\scene\Entity.h" />
+    <ClInclude Include="src\scene\Terrain.h" />
+    <ClInclude Include="src\scene\SpriteDefinition.h" />
+    <ClInclude Include="src\scene\SpriteGeometry.h" />
+    <ClInclude Include="src\scene\Scene.h" />
+    <ClInclude Include="src\editor\EditorHistory.h" />
+    <ClInclude Include="src\editor\EditorTools.h" />
+  </ItemGroup>
 </Project>

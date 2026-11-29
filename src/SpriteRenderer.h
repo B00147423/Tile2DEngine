@@ -1,5 +1,6 @@
 #pragma once
-#include "editor/Entity.h"
+#include "scene/Scene.h"
+#include "scene/SpriteGeometry.h"
 #include "editor/Shader.h"
 
 class SpriteRenderer {

@@ -1,80 +1,10 @@
 #pragma once
-#include <string>
-#include <vector>
+#include "Entity.h"
+#include "Terrain.h"
 #include <algorithm>
 #include <cstddef>
 #include <utility>
-enum class PaintTool {
-    Brush,
-    Rectangle,
-    Bucket
-};
-
-enum class TerrainType {
-    Empty,
-    Grass,
-    Dirt,
-    Water
-};
-
-struct SpriteDefinition {
-    std::string texturePath;
-
-    // Source rectangle in pixels, measured from the image's top-left.
-    int x = 0;
-    int y = 0;
-    int width = 0;
-    int height = 0;
-
-    // Pivot in pixels, measured from the source rectangle's bottom-left.
-    float pivotX = 0.0f;
-    float pivotY = 0.0f;
-    float pixelsPerWorldUnit = 1.0f;
-
-    TerrainType terrainType = TerrainType::Empty;
-};
-
-struct TerrainCell {
-    TerrainType type = TerrainType::Empty;
-    std::string spriteName;
-};
-struct TerrainChange {
-    int column;
-    int row;
-    TerrainCell before;
-    TerrainCell after;
-};
-
-using TerrainAction = std::vector<TerrainChange>;
-
-struct Entity {
-    int id = 0;
-    std::string type = "";
-    int gridX = 0;   // Grid coordinate (column)
-    int gridY = 0;   // Grid coordinate (row)
-    int width = 1;   // Width in cells (default 1 cell)
-    int height = 1;  // Height in cells (default 1 cell)
-    int layer = 0;
-    // Old maps keep their original placement; new objects can anchor by base.
-    bool baseCentered = false;
-};
-
-inline bool entityDrawsBefore(const Entity& a, const Entity& b) {
-    if (a.layer != b.layer) return a.layer < b.layer;
-    // Higher rows are farther away: draw them before objects below them.
-    if (a.gridY != b.gridY) return a.gridY > b.gridY;
-    return a.gridX < b.gridX;
-}
-
-inline std::pair<float, float> spriteCentre(const Entity& entity,
-    const SpriteDefinition& sprite, float cellWidth, float cellHeight) {
-    const float scale = sprite.pixelsPerWorldUnit;
-    if (entity.baseCentered)
-        return { (entity.gridX + 0.5f) * cellWidth,
-            entity.gridY * cellHeight + sprite.height * 0.5f / scale };
-    return { entity.gridX * cellWidth + (sprite.width * 0.5f - sprite.pivotX) / scale,
-        entity.gridY * cellHeight + (sprite.height * 0.5f - sprite.pivotY) / scale };
-}
+#include <vector>
 
 struct GridSettings {
     float cellWidth, cellHeight;

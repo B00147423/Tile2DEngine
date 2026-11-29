@@ -30,8 +30,10 @@ namespace fs = std::filesystem;
 #include "../Window.h"
 #include "../Camera.h"
 
-// Your data types (clean!)
-#include "Entity.h"
+#include "../scene/Scene.h"
+#include "../scene/SpriteGeometry.h"
+#include "EditorHistory.h"
+#include "EditorTools.h"
 #include "Shader.h"
 #include "SceneSerializer.h"
 #include "AssetManager.h"

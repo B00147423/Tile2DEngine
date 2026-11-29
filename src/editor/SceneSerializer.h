@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <fstream>
-#include "Entity.h"
+#include "../scene/Scene.h"
 #include <nlohmann/json.hpp>
 #include <iostream>
 
