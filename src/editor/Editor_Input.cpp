@@ -39,6 +39,7 @@ void Editor::placeTile(int column, int row){
 	}
 
 	Entity entity{};
+	entity.id = currentScene.nextEntityId++;
 	entity.type = selectedType;
 	entity.gridX = column;
 	entity.gridY = row;

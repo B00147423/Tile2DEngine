@@ -90,6 +90,7 @@ struct CellBounds {
 };
 
 struct Scene {
+    int nextEntityId = 1;
     std::string name;
     GridSettings grid{};
     std::vector<Entity> entities;

@@ -98,6 +98,7 @@ bool SceneSerializer::loadJSON(Scene& scene, const std::string& path)
     for (auto& e : j["entities"])
     {
         Entity ent;
+		ent.id = scene.nextEntityId++;
         ent.type = e["type"];
         
         // Backward compatibility: check for old format (x, y) or new format (gridX, gridY)
@@ -331,7 +332,7 @@ bool SceneSerializer::loadBinary(Scene& scene, const std::string& path)
     for (int i = 0; i < entityCount; i++) {
         Entity e;
         e.type = readString(in);
-        
+		e.id = scene.nextEntityId++;
         // Version 3: Grid coordinates (int gridX, int gridY)
         // Version 1-2: World coordinates (float x, float y)
         if (version >= 3) {
