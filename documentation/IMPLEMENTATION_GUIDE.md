@@ -4,7 +4,7 @@ This guide shows you step-by-step how to add Game mode to your Tile2DEngine.
 
 ## Step 1: Add Game View Dimensions to Scene
 
-**File: `src/editor/Scene.h`**
+**File: `src/editor/scene.h`**
 ```cpp
 struct Scene {
     std::string name;
@@ -18,7 +18,7 @@ struct Scene {
 
 ## Step 2: Update Scene Serializer
 
-**File: `src/editor/SceneSerializer.cpp`**
+**File: `src/editor/scene_serializer.cpp`**
 
 In `saveBinary()`:
 ```cpp
@@ -43,7 +43,7 @@ Also update `saveJSON()` and `loadJSON()` to include game view dimensions.
 
 ## Step 3: Update Editor to Save/Load Game View
 
-**File: `src/editor/Editor_Scene.cpp`**
+**File: `src/editor/editor_scene.cpp`**
 
 In `saveScene()`:
 ```cpp
@@ -63,7 +63,7 @@ Also update `loadScene()` to support both `.map` and `.json` files.
 
 ## Step 4: Add Play Button to Editor
 
-**File: `src/editor/Editor_ImGui.cpp`**
+**File: `src/editor/editor_imgui.cpp`**
 
 In `renderImGuiPanel()`, add before the separator:
 ```cpp
@@ -96,7 +96,7 @@ if (ImGui::Button("Play", ImVec2(-1, 0))) {
 }
 ```
 
-**File: `src/editor/Editor.h`**
+**File: `src/editor/editor.h`**
 
 Add to public section:
 ```cpp
@@ -110,22 +110,22 @@ std::string playMapPath = ""; // Set when Play button is clicked
 
 ## Step 5: Create Game Class
 
-**File: `src/game/Game.h`**
+**File: `src/game/game.h`**
 - See the actual file for full implementation
 - Key: Uses same rendering system as Editor (Shader, Camera, AssetManager)
 - Loads map and renders entities without ImGui UI
 
-**File: `src/game/Game.cpp`**
+**File: `src/game/game.cpp`**
 - Constructor: Loads map, sets up camera, loads textures
 - `loadAssets()`: Only loads textures used by entities
 - `drawEntities()`: Renders all entities
 - `run()`: Main game loop
 
-## Step 6: Update Main.cpp
+## Step 6: Update main.cpp
 
 **File: `src/main.cpp`**
 ```cpp
-#include "./game/Game.h"
+#include "./game/game.h"
 #include <GLFW/glfw3.h>
 
 int main(int argc, char* argv[]) {
@@ -160,17 +160,17 @@ int main(int argc, char* argv[]) {
 
 Add to `<ClInclude>` section:
 ```xml
-<ClInclude Include="src\game\Game.h" />
+<ClInclude Include="src\game\game.h" />
 ```
 
 Add to `<ClCompile>` section:
 ```xml
-<ClCompile Include="src\game\Game.cpp" />
+<ClCompile Include="src\game\game.cpp" />
 ```
 
 ## Step 8: Fix Header Guard
 
-**File: `src/editor/Editor.h`**
+**File: `src/editor/editor.h`**
 
 Change:
 ```cpp
@@ -186,12 +186,12 @@ To:
 
 ## Step 9: Fix Include Paths
 
-**File: `src/editor/Editor.h`**
+**File: `src/editor/editor.h`**
 
 Change:
 ```cpp
-#include "../Window.h"  // Wrong case
-#include "../Camera.h"  // Wrong case
+#include "../window.h"  // Wrong case
+#include "../camera.h"  // Wrong case
 ```
 
 To:

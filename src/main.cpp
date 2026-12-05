@@ -1,7 +1,7 @@
 
-#include "./Editor/Editor.h"
+#include "./editor/editor.h"
 #include "window.h"
-#include "Application.h"
+#include "application.h"
 int main()
 {
     Application app;

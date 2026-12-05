@@ -1,4 +1,30 @@
 {
+  "autotileSets": [
+    {
+      "columns": 12,
+      "name": "47Tiles_grass",
+      "offsetX": 0,
+      "offsetY": 0,
+      "spacingX": 0,
+      "spacingY": 0,
+      "terrainType": 1,
+      "texture": "src/assets/47Tiles_grass.png",
+      "tileHeight": 16,
+      "tileWidth": 16
+    },
+    {
+      "columns": 48,
+      "name": "tile-B-01",
+      "offsetX": 0,
+      "offsetY": 0,
+      "spacingX": 0,
+      "spacingY": 0,
+      "terrainType": 1,
+      "texture": "src/assets/tile-B-01.png",
+      "tileHeight": 16,
+      "tileWidth": 16
+    }
+  ],
   "sprites": [
     {
       "height": 137,
@@ -6,215 +32,11 @@
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
+      "terrainType": 1,
       "texture": "src/assets/16pxTerrainTile.png",
       "width": 239,
       "x": 0,
       "y": 0
-    },
-    {
-      "height": 128,
-      "name": "16pxTerrainTile_sprite_x0_y0",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 208,
-      "x": 0,
-      "y": 0
-    },
-    {
-      "height": 16,
-      "name": "16pxTerrainTile_sprite_x120_y86",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 16,
-      "x": 120,
-      "y": 86
-    },
-    {
-      "height": 16,
-      "name": "16pxTerrainTile_sprite_x18_y1",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 16,
-      "x": 18,
-      "y": 1
-    },
-    {
-      "height": 135,
-      "name": "16pxTerrainTile_sprite_x1_y1",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 237,
-      "x": 1,
-      "y": 1
-    },
-    {
-      "height": 128,
-      "name": "16pxTerrainTile_sprite_x32_y0",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 160,
-      "x": 32,
-      "y": 0
-    },
-    {
-      "height": 16,
-      "name": "16pxTerrainTile_sprite_x32_y16",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 16,
-      "x": 32,
-      "y": 16
-    },
-    {
-      "height": 16,
-      "name": "16pxTerrainTile_sprite_x35_y35",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 203,
-      "x": 35,
-      "y": 35
-    },
-    {
-      "height": 32,
-      "name": "16pxTerrainTile_sprite_x48_y16",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 16,
-      "x": 48,
-      "y": 16
-    },
-    {
-      "height": 16,
-      "name": "16pxTerrainTile_sprite_x48_y16_2",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 16,
-      "x": 48,
-      "y": 16
-    },
-    {
-      "height": 32,
-      "name": "16pxTerrainTile_sprite_x48_y16_3",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 32,
-      "x": 48,
-      "y": 16
-    },
-    {
-      "height": 96,
-      "name": "16pxTerrainTile_sprite_x48_y16_3_x64_y32",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/16pxTerrainTile.png",
-      "width": 96,
-      "x": 64,
-      "y": 32
-    },
-    {
-      "height": 16,
-      "name": "47Tiles_grass_sprite_x112_y64",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 1,
-      "texture": "src/assets/47Tiles_grass.png",
-      "width": 16,
-      "x": 112,
-      "y": 64
-    },
-    {
-      "height": 16,
-      "name": "47Tiles_grass_sprite_x48_y32",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 1,
-      "texture": "src/assets/47Tiles_grass.png",
-      "width": 16,
-      "x": 48,
-      "y": 32
-    },
-    {
-      "height": 16,
-      "name": "47Tiles_grass_sprite_x64_y32",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 1,
-      "texture": "src/assets/47Tiles_grass.png",
-      "width": 16,
-      "x": 64,
-      "y": 32
-    },
-    {
-      "height": 16,
-      "name": "47Tiles_grass_sprite_x80_y16",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 1,
-      "texture": "src/assets/47Tiles_grass.png",
-      "width": 16,
-      "x": 80,
-      "y": 16
-    },
-    {
-      "height": 3,
-      "name": "Tree2_sprite_x14_y12",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/Tree2.png",
-      "width": 1,
-      "x": 14,
-      "y": 12
-    },
-    {
-      "height": 3,
-      "name": "Tree2_sprite_x7_y1",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/Tree2.png",
-      "width": 1,
-      "x": 7,
-      "y": 1
     },
     {
       "height": 63,
@@ -253,6 +75,18 @@
       "y": 143
     },
     {
+      "height": 48,
+      "name": "tile-B-01_sprite_2",
+      "pivotX": 0.0,
+      "pivotY": 0.0,
+      "pixelsPerWorldUnit": 1.0,
+      "terrainType": 1,
+      "texture": "src/assets/tile-B-01.png",
+      "width": 48,
+      "x": 576,
+      "y": 480
+    },
+    {
       "height": 64,
       "name": "tile-B-01_sprite_x144_y176",
       "pivotX": 0.0,
@@ -263,30 +97,6 @@
       "width": 48,
       "x": 144,
       "y": 176
-    },
-    {
-      "height": 95,
-      "name": "tile-B-01_sprite_x1_y1_2",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/tile-B-01.png",
-      "width": 91,
-      "x": 1,
-      "y": 1
-    },
-    {
-      "height": 94,
-      "name": "tile-B-01_sprite_x2_y2",
-      "pivotX": 0.0,
-      "pivotY": 0.0,
-      "pixelsPerWorldUnit": 1.0,
-      "terrainType": 0,
-      "texture": "src/assets/tile-B-01.png",
-      "width": 92,
-      "x": 2,
-      "y": 2
     },
     {
       "height": 96,

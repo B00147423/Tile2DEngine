@@ -26,34 +26,30 @@ Extend the existing terrain history so object edits can also be undone and redon
 - [x] Treat each drag or batch operation as one action.  DONE 
 - [x] First milestone: place an object, undo its placement, and redo it successfully. - DONE
 
-3. Terrain autotiling with manual mask assignment
-
-Keep the existing editor and painting tools. Assign neighbour masks to tiles directly on a spritesheet so painting terrain automatically selects the correct edges and corners.
-
-- [ ] Create named autotile sets, such as Grass, Dirt, and Water.
-- [ ] Select tiles on the spritesheet without exporting separate images.
-- [ ] Add a clickable 3x3 neighbour grid for assigning each tile's mask.
-- [ ] Save and load the mapping: autotile set + mask -> spritesheet rectangle.
-- [ ] Show which of the 47 valid masks are assigned or missing.
-- [ ] Allow selecting an autotile set for painting.
-- [ ] Store the terrain set on each map cell.
-- [ ] Calculate each cell's mask from neighbours belonging to the same set.
-- [ ] Count diagonals only when both adjoining straight neighbours connect.
-- [ ] Automatically update the painted or erased cell and its eight neighbours.
-- [ ] Use a default tile when a mask has not been assigned.
-- [ ] Make autotiling work with brush, rectangle, bucket, undo, redo, and scene loading.
-
-Neighbour bit values:
-
-  1    2    4
-  8    .   16
- 32   64  128
-
-First milestone: assign a few masks to one terrain set, paint it, and confirm that tiles change correctly when neighbours are added or removed.
-
 ============================== ENGINE FOUNDATION ==============================
 
-4. Entity properties and lifecycle
+3. Terrain autotiling with manual mask assignment
+	Keep the existing editor and painting tools. Assign neighbour masks to tiles directly on a spritesheet so painting terrain automatically selects the correct edges and corners.
+	- [ ] Create named autotile sets, such as Grass, Dirt, and Water.
+	- [ ] Select tiles on the spritesheet without exporting separate images.
+	- [ ] Add a clickable 3x3 neighbour grid for assigning each tile's mask.
+	- [ ] Save and load the mapping: autotile set + mask -> spritesheet rectangle.
+	- [ ] Show which of the 47 valid masks are assigned or missing.
+	- [ ] Allow selecting an autotile set for painting.
+	- [ ] Store the terrain set on each map cell.
+	- [ ] Calculate each cell's mask from neighbours belonging to the same set.
+	- [ ] Count diagonals only when both adjoining straight neighbours connect.
+	- [ ] Automatically update the painted or erased cell and its eight neighbours.
+	- [ ] Use a default tile when a mask has not been assigned.
+	- [ ] Make autotiling work with brush, rectangle, bucket, undo, redo, and scene loading.
+	Neighbour bit values:
+	  1    2    4
+	  8    .   16
+	 32   64  128
+	First milestone: assign a few masks to one terrain set, paint it, and confirm that tiles change correctly when neighbours are added or removed.
+
+
+3. Entity properties and lifecycle
 
 Give entities the data and shared lifecycle functions needed by both the editor and the running game.
 
@@ -66,7 +62,7 @@ Give entities the data and shared lifecycle functions needed by both the editor 
 
 First milestone: edit an entity's world position and tags, then save and reload them correctly.
 
-5. Runtime and game states
+4. Runtime and game states
 
 Build on the existing Application, Game, update/render loop, and delta time to support play states without changing the editable scene.
 
@@ -76,7 +72,7 @@ Build on the existing Application, Game, update/render loop, and delta time to s
 
 First milestone: enter play, move an entity, pause, and stop with the original editor scene intact.
 
-6. Game input system
+5. Game input system
 
 Define gameplay actions independently of editor controls so game bindings and input states can be managed in one place.
 
@@ -90,7 +86,7 @@ First milestone: bind a movement action and confirm its pressed, held, and relea
 
 ============================== FIRST PLAYABLE SCENE ==============================
 
-7. Player/character
+6. Player/character
 
 Add a player that spawns in the scene and moves through the game input system using world coordinates.
 
@@ -101,7 +97,7 @@ Add a player that spawns in the scene and moves through the game input system us
 
 First milestone: start play and move a visible player at a consistent speed across different frame rates.
 
-8. Physics/collision - Box2D
+7. Physics/collision - Box2D
 
 Use Box2D to give entities physical bodies, collision responses, and triggers suited to the chosen movement style.
 
@@ -117,7 +113,7 @@ Use Box2D to give entities physical bodies, collision responses, and triggers su
 
 First milestone: move a dynamic body into a static wall and confirm that collision prevents it passing through.
 
-9. Camera follow
+8. Camera follow
 
 Keep the player in view with smooth camera movement and limits at the edges of the level.
 
@@ -127,7 +123,7 @@ Keep the player in view with smooth camera movement and limits at the edges of t
 
 First milestone: follow the moving player without showing space beyond the configured level bounds.
 
-10. Sprite animation
+9. Sprite animation
 
 Play sprite frames over time and switch animations when the character's state changes.
 
@@ -139,7 +135,7 @@ Play sprite frames over time and switch animations when the character's state ch
 
 First milestone: switch a character between looping idle and walk animations as movement starts and stops.
 
-11. Audio - use a library
+10. Audio - use a library
 
 Use an audio library to manage sound effects, background music, playback controls, and volume.
 
@@ -153,7 +149,7 @@ First milestone: play background music and a triggered sound effect with indepen
 
 ============================== GAME-SPECIFIC SYSTEMS ==============================
 
-12. Entity behaviour
+11. Entity behaviour
 
 Add gameplay behaviours through the entity/component lifecycle, with editable settings for each entity.
 
@@ -165,7 +161,7 @@ Add gameplay behaviours through the entity/component lifecycle, with editable se
 
 First milestone: interact with a pickup or switch and observe its behaviour update the scene.
 
-13. Game rules and progression
+12. Game rules and progression
 
 Define how a level is completed or failed and how the player moves through the game.
 

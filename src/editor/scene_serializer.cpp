@@ -1,0 +1,402 @@
+#include "scene_serializer.h"
+#include <cmath>
+
+// --------------------------------------------------
+// Save JSON: Saves a scene to disk in human-readable JSON format.
+// Writes scene name, grid settings, and all entities (type, position, layer) to a JSON file.
+// Useful for debugging and manual editing. Returns false on file write errors.
+// --------------------------------------------------
+bool SceneSerializer::saveJSON(const Scene& scene, const std::string& path)
+{
+    if (scene.grid.cols <= 0 || scene.grid.rows <= 0 ||
+        static_cast<size_t>(scene.grid.cols) > 4'000'000u / scene.grid.rows ||
+        scene.terrain.size() != static_cast<size_t>(scene.grid.cols) * scene.grid.rows)
+        return false;
+
+    json j;
+
+    j["sceneName"] = scene.name;
+
+    j["grid"] = {
+        {"cellWidth", scene.grid.cellWidth},
+        {"cellHeight", scene.grid.cellHeight},
+        {"rows", scene.grid.rows},
+        {"cols", scene.grid.cols}
+    };
+
+    j["gameViewWidth"] = scene.gameViewWidth;
+    j["gameViewHeight"] = scene.gameViewHeight;
+
+    j["entities"] = json::array();
+    for (auto& e : scene.entities)
+    {
+        j["entities"].push_back({
+            {"type", e.type},
+            {"gridX", e.gridX},
+            {"gridY", e.gridY},
+            {"layer", e.layer},
+            {"baseCentered", e.baseCentered}
+            });
+    }
+
+    std::ofstream file(path);
+
+    j["terrain"] = json::array();
+
+    for (const TerrainCell& cell : scene.terrain) {
+        j["terrain"].push_back({
+            { "type", static_cast<int>(cell.type) },
+            { "spriteName", cell.spriteName },
+            { "autotileGroup", cell.autotileGroup },
+            { "autotileSpriteIndex", cell.autotileSpriteIndex }
+            });
+    }
+
+    if (!file.is_open()) {
+        std::cerr << "Failed to open file for writing: " << path << "\n";
+        return false;
+    }
+
+    file << j.dump(4);
+    
+    if (file.fail() || file.bad()) {
+        std::cerr << "Error occurred while writing JSON file: " << path << "\n";
+        return false;
+    }
+
+    file.close();
+    return true;
+}
+
+// --------------------------------------------------
+// Load JSON: Loads a scene from a JSON file.
+// Reads scene name, grid settings, and entities from JSON. Returns false if file
+// doesn't exist or is invalid. Used for debugging and human-readable scene files.
+// --------------------------------------------------
+bool SceneSerializer::loadJSON(Scene& scene, const std::string& path)
+{
+    std::ifstream file(path);
+    if (!file.is_open()) return false;
+
+    json j;
+    file >> j;
+
+    scene.name = j.value("sceneName", "Untitled");
+
+    scene.grid.cellWidth = j["grid"].value("cellWidth", 16.0f);
+    scene.grid.cellHeight = j["grid"].value("cellHeight", 16.0f);
+    scene.grid.rows = j["grid"].value("rows", 30);
+    scene.grid.cols = j["grid"].value("cols", 30);
+
+    // Load camera view size - use saved values if they exist, otherwise keep scene's current values
+    if (j.contains("gameViewWidth")) {
+        scene.gameViewWidth = j["gameViewWidth"];
+    }
+    if (j.contains("gameViewHeight")) {
+        scene.gameViewHeight = j["gameViewHeight"];
+    }
+
+    scene.entities.clear();
+    for (auto& e : j["entities"])
+    {
+        Entity ent;
+		ent.id = scene.nextEntityId++;
+        ent.type = e["type"];
+        
+        // Backward compatibility: check for old format (x, y) or new format (gridX, gridY)
+        if (e.contains("gridX") && e.contains("gridY")) {
+            // New format: grid coordinates
+            ent.gridX = e["gridX"];
+            ent.gridY = e["gridY"];
+        } else if (e.contains("x") && e.contains("y")) {
+            // Old format: world coordinates - convert to grid coordinates
+            float oldX = e["x"];
+            float oldY = e["y"];
+            ent.gridX = static_cast<int>(std::floor(oldX / scene.grid.cellWidth));
+            ent.gridY = static_cast<int>(std::floor(oldY / scene.grid.cellHeight));
+        } else {
+            // Default to (0, 0) if neither format is found
+            ent.gridX = 0;
+            ent.gridY = 0;
+        }
+        
+        ent.layer = e["layer"];
+        ent.baseCentered = e.value("baseCentered", false);
+        scene.entities.push_back(ent);
+    }
+    if (scene.grid.cols <= 0 || scene.grid.rows <= 0 ||
+        static_cast<size_t>(scene.grid.cols) > 4'000'000u / scene.grid.rows) return false;
+    const int count = scene.grid.cols * scene.grid.rows;
+
+    if (scene.grid.cols <= 0 ||
+        scene.grid.rows <= 0 ||
+        count <= 0) {
+        return false;
+    }
+
+    scene.terrain.assign(count, TerrainCell{});
+
+    if (j.contains("terrain")) {
+        if (!j["terrain"].is_array() ||
+            j["terrain"].size() != static_cast<size_t>(count)) {
+            return false;
+        }
+
+        for (int i = 0; i < count; ++i) {
+            const auto& data = j["terrain"][i];
+
+            scene.terrain[i].type =
+                static_cast<TerrainType>(data.value("type", 0));
+
+            scene.terrain[i].spriteName =
+                data.value("spriteName", std::string{});
+            scene.terrain[i].autotileGroup = data.value("autotileGroup", std::string{});
+            scene.terrain[i].autotileSpriteIndex = data.value("autotileSpriteIndex", -1);
+        }
+    }
+    return true;
+}
+
+
+/**
+ * Write string: Helper function for binary serialization.
+ * Writes a string length (uint32_t) followed by the string data itself.
+ * Used internally by saveBinary() to write entity types and scene names.
+ */
+void SceneSerializer::writeString(std::ofstream& out, const std::string& s)
+{
+    uint32_t len = (uint32_t)s.size();
+    out.write((char*)&len, sizeof(len));
+    out.write(s.data(), len);
+}
+
+/**
+ * Write float: Helper function for binary serialization.
+ * Writes a single float value directly to the binary stream.
+ * Used for writing entity positions and grid cell dimensions.
+ */
+void SceneSerializer::writeFloat(std::ofstream& out, float f)
+{
+    out.write((char*)&f, sizeof(float));
+}
+
+/**
+ * Write int: Helper function for binary serialization.
+ * Writes a single integer value directly to the binary stream.
+ * Used for writing entity counts, layers, grid dimensions, and version numbers.
+ */
+void SceneSerializer::writeInt(std::ofstream& out, int i)
+{
+    out.write((char*)&i, sizeof(int));
+}
+
+// --------------------------------------------------
+// Read string: Helper function for binary deserialization.
+// Reads a string length (uint32_t) then reads that many characters.
+// Used internally by loadBinary() to read entity types and scene names.
+// --------------------------------------------------
+std::string SceneSerializer::readString(std::ifstream& in)
+{
+    uint32_t len = 0;
+    in.read((char*)&len, sizeof(len));
+
+    if (!in || len > 1'000'000) {
+        in.setstate(std::ios::failbit);
+        return {};
+    }
+    std::string s(len, '\0');
+    if (len) in.read(s.data(), len);
+    return s;
+}
+
+/**
+ * Read float: Helper function for binary deserialization.
+ * Reads a single float value directly from the binary stream.
+ * Used for reading entity positions and grid cell dimensions.
+ */
+float SceneSerializer::readFloat(std::ifstream& in)
+{
+    float f = 0;
+    in.read((char*)&f, sizeof(float));
+    return f;
+}
+
+/**
+ * Read int: Helper function for binary deserialization.
+ * Reads a single integer value directly from the binary stream.
+ * Used for reading entity counts, layers, grid dimensions, and version numbers.
+ */
+int SceneSerializer::readInt(std::ifstream& in)
+{
+    int v = 0;
+    in.read((char*)&v, sizeof(int));
+    return v;
+}
+
+// --------------------------------------------------
+// Save binary: Saves a scene to disk in fast binary format.
+// Writes a version number, scene name, grid settings, and all entities in binary format.
+// Much faster than JSON for loading. Used for runtime scene files (.map extension).
+// Returns false on file write errors.
+// --------------------------------------------------
+bool SceneSerializer::saveBinary(const Scene& scene, const std::string& path)
+{
+    if (scene.grid.cols <= 0 || scene.grid.rows <= 0 ||
+        static_cast<size_t>(scene.grid.cols) > 4'000'000u / scene.grid.rows ||
+        scene.terrain.size() != static_cast<size_t>(scene.grid.cols) * scene.grid.rows)
+        return false;
+
+    std::ofstream out(path, std::ios::binary);
+    if (!out.is_open()) {
+        std::cerr << "Failed to open file for writing: " << path << "\n";
+        return false;
+    }
+
+    // Version number - allows future changes
+    // Version 2: Added gameViewWidth and gameViewHeight
+    // Version 3: Changed entity positions from world coordinates (float) to grid coordinates (int)
+    // Version 5: Per-object base-centred placement.
+    // Version 7 returns to ordinary sprite-backed terrain cells.
+    // Version 8 adds autotile group and variant to terrain cells.
+    int version = 8;
+    writeInt(out, version);
+
+    writeString(out, scene.name);
+
+    writeFloat(out, scene.grid.cellWidth);
+    writeFloat(out, scene.grid.cellHeight);
+    writeInt(out, scene.grid.rows);
+    writeInt(out, scene.grid.cols);
+
+    // Version 2: Save camera view size
+    writeFloat(out, scene.gameViewWidth);
+    writeFloat(out, scene.gameViewHeight);
+
+    writeInt(out, (int)scene.entities.size());
+    for (auto& e : scene.entities) {
+        writeString(out, e.type);
+        writeInt(out, e.gridX);
+        writeInt(out, e.gridY);
+        writeInt(out, e.layer);
+        writeInt(out, e.baseCentered ? 1 : 0);
+    }
+    writeInt(out, static_cast<int>(scene.terrain.size()));
+
+    for (const TerrainCell& cell : scene.terrain) {
+        writeInt(out, static_cast<int>(cell.type));
+        writeString(out, cell.spriteName);
+        writeString(out, cell.autotileGroup);
+        writeInt(out, cell.autotileSpriteIndex);
+    }
+    // Check if write operations succeeded
+    if (out.fail() || out.bad()) {
+        std::cerr << "Error occurred while writing binary file: " << path << "\n";
+        return false;
+    }
+
+    out.close();
+    return true;
+}
+
+// --------------------------------------------------
+// Load binary: Loads a scene from a binary file.
+// Reads version number (for future compatibility), scene name, grid settings, and entities.
+// Much faster than JSON. Returns false if file doesn't exist, version mismatch, or read errors.
+// This is the primary loading method for runtime.
+// --------------------------------------------------
+bool SceneSerializer::loadBinary(Scene& scene, const std::string& path)
+{
+    std::ifstream in(path, std::ios::binary);
+    if (!in.is_open()) return false;
+
+    int version = readInt(in);
+    if (version < 1 || version > 8) {
+        return false; // future proofing - only support versions 1, 2, and 3
+    }
+
+    scene.name = readString(in);
+
+    scene.grid.cellWidth = readFloat(in);
+    scene.grid.cellHeight = readFloat(in);
+    scene.grid.rows = readInt(in);
+    scene.grid.cols = readInt(in);
+
+    // Version 2: Load camera view size from saved file
+    if (version >= 2) {
+        scene.gameViewWidth = readFloat(in);
+        scene.gameViewHeight = readFloat(in);
+    } else {
+        // Version 1 files don't have these fields - use defaults
+        // (preserving would keep potentially wrong values from previous scene)
+        scene.gameViewWidth = 2000.0f;
+        scene.gameViewHeight = 720.0f;
+    }
+
+    int entityCount = readInt(in);
+    if (!in || entityCount < 0 || entityCount > 4'000'000) return false;
+    scene.entities.clear();
+    scene.entities.reserve(entityCount);
+
+    for (int i = 0; i < entityCount; i++) {
+        Entity e;
+        e.type = readString(in);
+		e.id = scene.nextEntityId++;
+        // Version 3: Grid coordinates (int gridX, int gridY)
+        // Version 1-2: World coordinates (float x, float y)
+        if (version >= 3) {
+            // New format: grid coordinates
+            e.gridX = readInt(in);
+            e.gridY = readInt(in);
+        } else {
+            // Old format: world coordinates - convert to grid coordinates
+            float oldX = readFloat(in);
+            float oldY = readFloat(in);
+            // Convert world coordinates to grid coordinates using the loaded cell size
+            e.gridX = static_cast<int>(std::floor(oldX / scene.grid.cellWidth));
+            e.gridY = static_cast<int>(std::floor(oldY / scene.grid.cellHeight));
+        }
+        
+        e.layer = readInt(in);
+        e.baseCentered = version >= 5 ? readInt(in) != 0 : false;
+        scene.entities.push_back(e);
+    }
+    if (scene.grid.cols <= 0 || scene.grid.rows <= 0 ||
+        static_cast<size_t>(scene.grid.cols) > 4'000'000u / scene.grid.rows) return false;
+    const int expectedCount = scene.grid.cols * scene.grid.rows;
+
+    if (scene.grid.cols <= 0 ||
+        scene.grid.rows <= 0 ||
+        expectedCount <= 0) {
+        return false;
+    }
+
+    scene.terrain.clear();
+    scene.terrain.resize(expectedCount);
+
+    if (version >= 4) {
+
+        int terrainCount = readInt(in);
+
+        if (terrainCount != expectedCount)
+            return false;
+
+        for (TerrainCell& cell : scene.terrain) {
+            cell.type = static_cast<TerrainType>(readInt(in));
+            cell.spriteName = readString(in);
+            if (version >= 8) {
+                cell.autotileGroup = readString(in);
+                cell.autotileSpriteIndex = readInt(in);
+            }
+            // Version 6 stored an extra per-cell identifier.
+            if (version == 6 && !readString(in).empty()) return false;
+        }
+    }
+
+    // Consume the retired version-6 definitions so ordinary older maps still load.
+    if (version == 6) {
+        readString(in);
+        if (!in) return false;
+    }
+
+    return static_cast<bool>(in);
+}

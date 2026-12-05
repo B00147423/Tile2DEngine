@@ -10,12 +10,12 @@ Added the ability to run the engine in two modes:
 
 ## Files Created
 
-### `src/game/Game.h`
+### `src/game/game.h`
 - Game class header
 - Handles loading maps and rendering them without editor UI
 - Uses same rendering system as Editor (shaders, camera, AssetManager)
 
-### `src/game/Game.cpp`
+### `src/game/game.cpp`
 - Game class implementation
 - Loads maps (supports both `.map` binary and `.json` formats)
 - Renders entities using the same sprite rendering system
@@ -41,12 +41,12 @@ Tile2DEngine.exe -game "src/maps/saveMe.map.map"
 // Play button in Editor automatically launches Game
 ```
 
-### `src/editor/Scene.h`
+### `src/editor/scene.h`
 **Changes:**
 - Added `gameViewWidth` and `gameViewHeight` fields to Scene struct
 - These store the camera dimensions set in the Editor
 
-### `src/editor/SceneSerializer.cpp`
+### `src/editor/scene_serializer.cpp`
 **Changes:**
 - Updated `saveBinary()` to save `gameViewWidth` and `gameViewHeight` (version 2)
 - Updated `loadBinary()` to load game view dimensions (backward compatible with version 1)
@@ -67,31 +67,31 @@ Tile2DEngine.exe -game "src/maps/saveMe.map.map"
 [entities...]
 ```
 
-### `src/editor/Editor_Scene.cpp`
+### `src/editor/editor_scene.cpp`
 **Changes:**
 - `saveScene()`: Copies `gameViewWidth`/`gameViewHeight` from Editor into Scene before saving
 - `loadScene()`: Restores `gameViewWidth`/`gameViewHeight` from Scene to Editor after loading
 - Added console output showing game view dimensions when saving/loading
 - Updated to support loading both `.map` and `.json` files
 
-### `src/editor/Editor_ImGui.cpp`
+### `src/editor/editor_imgui.cpp`
 **Changes:**
 - Added "Play" button in the editor panel
 - Play button auto-saves scene if not saved yet
 - Sets `playMapPath` when Play is clicked
 - Closes editor window to launch Game
 
-### `src/editor/Editor.h`
+### `src/editor/editor.h`
 **Changes:**
-- Fixed header guard from `GAME_HPP` to `EDITOR_H` (was conflicting with Game.h)
+- Fixed header guard from `GAME_HPP` to `EDITOR_H` (was conflicting with game.h)
 - Fixed include paths: `window.h` and `camera.h` (lowercase)
 - Added `playMapPath` member variable
 - Added public `getPlayMapPath()` method
 
 ### `Tile2DEngine.vcxproj`
 **Changes:**
-- Added `src\game\Game.h` to ClInclude section
-- Added `src\game\Game.cpp` to ClCompile section
+- Added `src\game\game.h` to ClInclude section
+- Added `src\game\game.cpp` to ClCompile section
 
 ## How It Works
 
@@ -101,7 +101,7 @@ Tile2DEngine.exe -game "src/maps/saveMe.map.map"
 3. Saves scene - game view dimensions are saved with the map
 4. Clicks "Play" button
 5. Editor saves scene and closes
-6. Main.cpp detects Play was clicked and launches Game
+6. main.cpp detects Play was clicked and launches Game
 
 ### Game Mode
 1. Game loads map file (binary or JSON)

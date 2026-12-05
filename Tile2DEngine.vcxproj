@@ -132,19 +132,26 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="src\game\Game.h" />
-    <ClInclude Include="src\SpriteRenderer.h" />
+    <ClInclude Include="src\editor\autotile.h" />
+    <ClInclude Include="src\game\game.h" />
+    <ClInclude Include="src\sprite_renderer.h" />
     <ClInclude Include="src\camera.h" />
-    <ClInclude Include="src\Application.h" />
-    <ClInclude Include="src\editor\Editor.h" />
-    <ClInclude Include="src\editor\Editor_Imgui\AssetModule.h" />
-    <ClInclude Include="src\editor\Editor_Imgui\CameraModule.h" />
-    <ClInclude Include="src\editor\Editor_Imgui\EditorImguiModules.h" />
-    <ClInclude Include="src\editor\Editor_Imgui\GridModule.h" />
-    <ClInclude Include="src\editor\Editor_Imgui\LayerModule.h" />
-    <ClInclude Include="src\editor\SceneSerializer.h" />
-    <ClInclude Include="src\editor\Shader.h" />
-    <ClInclude Include="src\editor\TextureData.h" />
+    <ClInclude Include="src\application.h" />
+    <ClInclude Include="src\editor\editor_state.h" />
+    <ClInclude Include="src\editor\editor_painting.h" />
+    <ClInclude Include="src\editor\editor_scene.h" />
+    <ClInclude Include="src\editor\editor_scene_drawing.h" />
+    <ClInclude Include="src\editor\editor_selection.h" />
+    <ClInclude Include="src\editor\editor.h" />
+    <ClInclude Include="src\editor\editor_ui\asset_module.h" />
+    <ClInclude Include="src\editor\editor_ui\camera_module.h" />
+    <ClInclude Include="src\editor\editor_ui\editor_imgui_modules.h" />
+    <ClInclude Include="src\editor\editor_ui\grid_module.h" />
+    <ClInclude Include="src\editor\editor_ui\layer_module.h" />
+    <ClInclude Include="src\editor\editor_ui\play_bar.h" />
+    <ClInclude Include="src\editor\scene_serializer.h" />
+    <ClInclude Include="src\editor\shader.h" />
+    <ClInclude Include="src\editor\texture_data.h" />
     <ClInclude Include="src\window.h" />
     <ClInclude Include="vendor\ImGuizmo\ImGuizmo.h" />
     <ClInclude Include="vendor\imgui\backends\imgui_impl_glfw.h" />
@@ -153,21 +160,22 @@
     <ClInclude Include="vendor\stb_image.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\game\Game.cpp" />
-    <ClCompile Include="src\SpriteRenderer.cpp" />
+    <ClCompile Include="src\editor\autotile.cpp" />
+    <ClCompile Include="src\game\game.cpp" />
+    <ClCompile Include="src\sprite_renderer.cpp" />
     <ClCompile Include="src\camera.cpp" />
-    <ClCompile Include="src\Application.cpp" />
-    <ClCompile Include="src\editor\AssetManager.cpp" />
-    <ClCompile Include="src\editor\Editor.cpp" />
-    <ClCompile Include="src\editor\Editor_Imgui\Editor_ImGui.cpp" />
-    <ClCompile Include="src\editor\Editor_Imgui\AssetModule.cpp" />
-    <ClCompile Include="src\editor\Editor_Input.cpp" />
-    <ClCompile Include="src\editor\Editor_Render.cpp" />
-    <ClCompile Include="src\editor\Editor_Scene.cpp" />
-    <ClCompile Include="src\editor\AssetManager.h" />
-    <ClCompile Include="src\editor\SceneSerializer.cpp" />
-    <ClCompile Include="src\editor\Shader.cpp" />
-    <ClCompile Include="src\editor\TextureData.cpp" />
+    <ClCompile Include="src\application.cpp" />
+    <ClCompile Include="src\editor\asset_manager.cpp" />
+    <ClCompile Include="src\editor\editor.cpp" />
+    <ClCompile Include="src\editor\editor_ui\editor_imgui.cpp" />
+    <ClCompile Include="src\editor\editor_ui\asset_module.cpp" />
+    <ClCompile Include="src\editor\editor_painting.cpp" />
+    <ClCompile Include="src\editor\editor_scene_drawing.cpp" />
+    <ClCompile Include="src\editor\editor_scene.cpp" />
+    <ClCompile Include="src\editor\asset_manager.h" />
+    <ClCompile Include="src\editor\scene_serializer.cpp" />
+    <ClCompile Include="src\editor\shader.cpp" />
+    <ClCompile Include="src\editor\texture_data.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\stb_impl.cpp" />
     <ClCompile Include="src\window.cpp" />
@@ -191,14 +199,11 @@
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
   <ItemGroup>
-    <ClInclude Include="src\scene\Entity.h" />
-    <ClInclude Include="src\scene\Terrain.h" />
-    <ClInclude Include="src\scene\SpriteDefinition.h" />
-    <ClInclude Include="src\scene\SpriteGeometry.h" />
-    <ClInclude Include="src\scene\Scene.h" />
-    <ClInclude Include="src\editor\EditorHistory.h" />
-    <ClInclude Include="src\editor\EditorTools.h" />
-    <ClCompile Include="src\editor\Editor_Selection.cpp" />
-    <ClCompile Include="src\editor\Editor_History.cpp" />
+    <ClInclude Include="src\scene\sprite.h" />
+    <ClInclude Include="src\scene\scene.h" />
+    <ClInclude Include="src\editor\editor_history.h" />
+    <ClInclude Include="src\editor\editor_tools.h" />
+    <ClCompile Include="src\editor\editor_selection.cpp" />
+    <ClCompile Include="src\editor\editor_history.cpp" />
   </ItemGroup>
 </Project>

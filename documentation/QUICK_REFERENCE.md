@@ -5,13 +5,13 @@
 src/
 ├── main.cpp              ← Chooses Editor or Game mode
 ├── editor/
-│   ├── Editor.h/cpp      ← Editor (creates maps)
-│   ├── Scene.h           ← Added gameViewWidth/Height
+│   ├── editor.h/cpp      ← Editor (creates maps)
+│   ├── scene.h           ← Added gameViewWidth/Height
 │   ├── SceneSerializer   ← Saves/loads game view dims
-│   └── Editor_ImGui.cpp  ← Added Play button
+│   └── editor_imgui.cpp  ← Added Play button
 └── game/
-    ├── Game.h            ← NEW: Game class
-    └── Game.cpp          ← NEW: Loads maps, renders
+    ├── game.h            ← NEW: Game class
+    └── game.cpp          ← NEW: Loads maps, renders
 ```
 
 ## Key Changes Summary
