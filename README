@@ -1,124 +1,109 @@
 # Tile2DEngine
 
-A 2D tile-based level editor built with C++ and OpenGL, featuring an intuitive ImGui interface for scene creation and editing.
+A Windows C++/OpenGL 2D level editor with a dockable viewport and an in-app scene preview.
 
 ## Features
 
-- Visual tile-based level editor
-- Scene serialization (JSON format)
-- Camera controls with zoom
-- Grid-based entity placement
-- Real-time rendering with OpenGL
+- Sprite-sheet region selection and grid-based object placement
+- Terrain brush, rectangle, bucket, and 47-mask autotiling
+- Object selection and grouped undo/redo
+- Camera panning and zoom
+- Binary `.map` scenes with readable `.json` companion files
+- Play/Stop preview of the saved main scene
 
 ## Requirements
 
-### Software
-- **Visual Studio 2022** (or later) with C++ desktop development workload
-- **Windows 10/11** (x64)
-- **vcpkg** - C++ package manager
-- **Git** - For cloning vendor dependencies
+- Windows 10/11, x64
+- Git (available in PowerShell)
+- Visual Studio 2022 or later with Desktop development with C++, the v143 toolset, and a Windows SDK
+- Graphics support for an OpenGL 3.3 compatibility context
+- vcpkg packages: GLFW, GLM, and nlohmann-json
+- Vendor sources for Dear ImGui (with docking support), ImGuizmo, and stb_image; GLAD is bundled under `vendor/glad`
 
-### Hardware
-- Graphics card with OpenGL 3.3+ support
+## 1. Clone the project
 
-## Setup Instructions
-
-### 1. Install vcpkg
-
-If you don't have vcpkg installed:
+Open PowerShell in the folder where you want to keep the project:
 
 ```powershell
-# Clone vcpkg
+git clone https://github.com/B00147423/Tile2DEngine.git
+cd Tile2DEngine
+```
+
+Download the vendor source dependencies into the cloned project:
+
+```powershell
+git clone --branch docking https://github.com/ocornut/imgui.git vendor/imgui
+git clone https://github.com/CedricGuillemet/ImGuizmo.git vendor/ImGuizmo
+```
+
+These commands are for a fresh clone. ImGui and ImGuizmo must be downloaded explicitly because the repository does not currently have submodule configuration. GLAD and stb_image are already included. The current source does not use `vendor/aselib`, so no download is needed for it.
+
+## 2. Install the remaining dependencies
+
+The project currently contains explicit paths to `C:\vcpkg`. For a new installation, run:
+
+```powershell
 git clone https://github.com/Microsoft/vcpkg.git C:\vcpkg
-
-# Run the bootstrap script
-cd C:\vcpkg
-.\bootstrap-vcpkg.bat
-
-# Integrate with Visual Studio (optional but recommended)
-.\vcpkg integrate install
+C:\vcpkg\bootstrap-vcpkg.bat
+C:\vcpkg\vcpkg.exe install glfw3:x64-windows glm:x64-windows nlohmann-json:x64-windows
+C:\vcpkg\vcpkg.exe integrate install
 ```
 
-### 2. Install Required vcpkg Packages
+If vcpkg is already installed elsewhere, update the `C:\vcpkg` include and library paths in `Tile2DEngine.vcxproj` to match. Setting `VCPKG_ROOT` alone does not replace these explicit paths.
 
-Install the following packages using vcpkg:
+GLAD is compiled from `vendor/glad/src/glad.c`; a separate vcpkg GLAD package is not required.
+
+## 3. Build
+
+1. Open `Tile2DEngine.sln` in Visual Studio.
+2. Select **Debug** and **x64**.
+3. Build the solution with **Ctrl+Shift+B**.
+
+Debug x64 is the configuration verified for the current project. Release and Win32 are listed in the solution, but do not currently have the equivalent C++20, include, and linker settings.
+
+Alternatively, from a Visual Studio Developer PowerShell, with the repository root as the current directory:
 
 ```powershell
-cd C:\vcpkg
-.\vcpkg install glfw3:x64-windows
-.\vcpkg install glad:x64-windows
-.\vcpkg install glm:x64-windows
-.\vcpkg install nlohmann-json:x64-windows
+msbuild .\Tile2DEngine.sln /t:Build /p:Configuration=Debug /p:Platform=x64 /p:PreferredToolArchitecture=x64 /m
 ```
 
-Or install all at once:
+The executable is written to `x64\Debug\Tile2DEngine.exe`.
+
+## 4. Run
+
+Run from the **repository root**, where `Tile2DEngine.sln` and `src` are located. Assets and shaders use relative paths.
 
 ```powershell
-.\vcpkg install glfw3 glad glm nlohmann-json:x64-windows
+.\x64\Debug\Tile2DEngine.exe
 ```
 
-### 3. Configure vcpkg in Visual Studio
+In Visual Studio, set **Project Properties > Debugging > Working Directory** to `$(ProjectDir)` and press **F5** or **Ctrl+F5**.
 
-If you haven't integrated vcpkg globally, you need to set the vcpkg path in your project:
+The application opens the editor with a new scene. To edit the included sample, click **Open Scene** and open `starter_area.map`.
 
-1. Open the project in Visual Studio
-2. Right-click the project → **Properties**
-3. Go to **Configuration Properties** → **VC++ Directories**
-4. Add your vcpkg path to:
-   - **Include Directories**: `C:\vcpkg\installed\x64-windows\include`
-   - **Library Directories**: `C:\vcpkg\installed\x64-windows\lib`
+### Preview a scene
 
-Alternatively, set the `VCPKG_ROOT` environment variable to your vcpkg installation path.
+1. Open or create a scene and **Save** it.
+2. Choose **Set as Main Scene** in the top menu to store its path in `project.json`.
+3. Click **Play** to load that saved `.map` file.
+4. Click **Stop** or press **Esc** to return to the editor.
 
-### 4. Build the Project
+On first launch, select a main scene before using Play. The editor creates `project.json` when you choose **Set as Main Scene** and saves panel layout in `imgui.ini`; both are local settings ignored by Git. Play loads the saved file, so save edits before previewing. The current entry point does not implement command-line `-game` or map-path arguments. Play currently renders the scene; gameplay updates are not implemented yet.
 
-1. Open `PixelBreaker.sln` in Visual Studio 2022
-2. Select **x64** as the platform (required)
-3. Select **Debug** or **Release** configuration
-4. Build the solution (Ctrl+Shift+B or Build → Build Solution)
+### Editor controls
 
-### 5. Run
-
-The executable will be generated in:
-- Debug: `x64\Debug\Tile2DEngine.exe`
-- Release: `x64\Release\Tile2DEngine.exe`
-
-**Note:** Make sure `glfw3.dll` is in the same directory as the executable (it should be copied automatically from vcpkg).
-
-## Dependencies
-
-### vcpkg Packages
-- **glfw3** - Window and input management
-- **glad** - OpenGL loader
-- **glm** - Mathematics library for graphics
-- **nlohmann-json** - JSON parsing and serialization
-
-### Vendor Libraries (included in repository)
-- **imgui** - Immediate mode GUI
-- **stb_image.h** - Image loading (single header)
+- Scroll over the World viewport to zoom; middle-drag to pan.
+- Use Paint mode for placement and terrain tools, or Select mode for object selection.
+- **Ctrl+Z** undoes and **Ctrl+Y** redoes an edit.
+- **Delete** removes selected objects in Select mode.
+- **Layout > Reset layout** restores the default panel arrangement.
 
 ## Troubleshooting
 
-### "Cannot open include file: 'glad/glad.h'"
-- Make sure vcpkg packages are installed: `vcpkg list`
-- Verify vcpkg integration: `vcpkg integrate install`
-- Check that you're building for **x64** platform
+- **Missing textures, shaders, or project settings:** run from the repository root, not from `x64\Debug`.
+- **Missing vendor headers:** check that the vendor source directories described above are populated, including `vendor/glad/include`.
+- **Missing v143 toolset or Windows SDK:** install those components through Visual Studio Installer.
+- **Unresolved external symbols:** check the x64 vcpkg installation and the project's library paths and dependencies (`glfw3dll.lib` and `opengl32.lib`).
+- **Missing `glfw3.dll`:** vcpkg integration normally copies runtime DLLs next to the executable. If it does not, copy the DLL matching the linked GLFW library from your vcpkg installation into `x64\Debug`.
 
-### "LNK2019: unresolved external symbol"
-- Ensure all vcpkg packages are installed for the correct triplet (`x64-windows`)
-- Rebuild the solution after installing new packages
-
-### "glfw3.dll not found"
-- Copy `glfw3.dll` from `C:\vcpkg\installed\x64-windows\bin\` to your output directory
-- Or add the vcpkg bin directory to your PATH
-
-
-## Building for Other Platforms
-
-This project is currently configured for Windows x64. To build for other platforms:
-
-1. Install the appropriate vcpkg triplet (e.g., `x64-linux`, `x64-osx`)
-2. Update include paths in the project file
-3. Adjust library linking as needed
-
-## License
+The current build setup targets Windows x64. Other platforms require a separate build configuration and dependency setup.
