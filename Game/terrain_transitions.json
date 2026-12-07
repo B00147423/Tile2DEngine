@@ -1,0 +1,7 @@
+[
+  {
+    "source": "grass",
+    "target": 2,
+    "transition": "grass_to_dirt"
+  }
+]

@@ -1,0 +1,68 @@
+#include "scene/sprite.h"
+#include <utility>
+
+bool WorldBounds::contains(float x, float y) const {
+    return x >= left &&
+        x <= right &&
+        y >= bottom &&
+        y <= top;
+}
+
+bool WorldBounds::contains(const WorldBounds& other) const {
+    return other.left >= left &&
+        other.right <= right &&
+        other.bottom >= bottom &&
+        other.top <= top;
+}
+
+std::pair<float, float> spriteCentre(
+    const Entity& entity,
+    const SpriteDefinition& sprite,
+    float cellWidth,
+    float cellHeight) {
+
+    const float scale = sprite.pixelsPerWorldUnit;
+
+    // Anchor the sprite's bottom edge to the grid cell.
+    if (entity.baseCentered) {
+        return {
+            (entity.gridX + 0.5f) * cellWidth,
+            entity.gridY * cellHeight +
+                sprite.height * 0.5f / scale
+        };
+    }
+
+    return {
+        entity.gridX * cellWidth +
+            (sprite.width * 0.5f - sprite.pivotX) / scale,
+
+        entity.gridY * cellHeight +
+            (sprite.height * 0.5f - sprite.pivotY) / scale
+    };
+}
+
+WorldBounds getSpriteWorldBounds(
+    const Entity& entity,
+    const SpriteDefinition& sprite,
+    float cellWidth,
+    float cellHeight) {
+
+    const auto [cx, cy] = spriteCentre(
+        entity, sprite, cellWidth, cellHeight
+    );
+
+    float halfWidth = sprite.width * 0.5f / sprite.pixelsPerWorldUnit;
+
+    float halfHeight =sprite.height * 0.5f / sprite.pixelsPerWorldUnit;
+
+    if (entity.rotation % 180 != 0) {
+        std::swap(halfWidth, halfHeight);
+    }
+
+    return {
+        cx - halfWidth,
+        cx + halfWidth,
+        cy - halfHeight,
+        cy + halfHeight
+    };
+}

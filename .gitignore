@@ -1,7 +1,19 @@
+# Visual Studio
 .vs/
-bin/
-obj/
 *.user
 *.suo
+
+# Build outputs
+x64/
+bin/
+obj/
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.tlog
+*.ifc
+
+# Local settings
 imgui.ini
-project.json
+/project.json

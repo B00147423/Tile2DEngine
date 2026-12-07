@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <EngineRoot>$(MSBuildThisFileDirectory)..\</EngineRoot>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <UseFullPaths>true</UseFullPaths>
+      <AdditionalIncludeDirectories>$(EngineRoot)Core\src;$(EngineRoot)vendor\glad\include;$(EngineRoot)vendor;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(EngineRoot)Core\src\assets\asset_manager.cpp" />
+    <ClCompile Include="$(EngineRoot)Core\src\assets\stb_impl.cpp" />
+    <ClCompile Include="$(EngineRoot)Core\src\assets\texture_data.cpp" />
+    <ClCompile Include="$(EngineRoot)Core\src\camera\camera.cpp" />
+    <ClCompile Include="$(EngineRoot)Core\src\renderer\shader.cpp" />
+    <ClCompile Include="$(EngineRoot)Core\src\renderer\sprite_renderer.cpp" />
+    <ClCompile Include="$(EngineRoot)Core\src\scene\scene_player.cpp" />
+    <ClCompile Include="$(EngineRoot)Core\src\scene\scene_serializer.cpp" />
+    <ClCompile Include="$(EngineRoot)Core\src\window\window.cpp" />
+    <ClCompile Include="$(EngineRoot)vendor\glad\src\glad.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(EngineRoot)Core\src\assets\asset_manager.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\assets\texture_data.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\camera\camera.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\renderer\shader.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\renderer\sprite_renderer.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene_player.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene_serializer.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\scene\sprite.h" />
+    <ClInclude Include="$(EngineRoot)Core\src\window\window.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(EngineRoot)Core\src\shaders\sprite.frag" />
+    <None Include="$(EngineRoot)Core\src\shaders\sprite.vert" />
+    <None Include="$(EngineRoot)Core\src\shaders\vertex_shader.glsl" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <ItemGroup>
+    <Filter Include=".">
+      <UniqueIdentifier>{2DA53D77-2EE5-52AC-9E82-0A80643D84E8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core">
+      <UniqueIdentifier>{B2FFB290-5989-52DE-A201-97ECE0C58E9A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src">
+      <UniqueIdentifier>{30F11563-12F0-5FBB-8862-BCE56EA7E55A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\assets">
+      <UniqueIdentifier>{EC0D8774-AC23-586B-918A-9C1D296D4D1C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\camera">
+      <UniqueIdentifier>{C7978665-A0AB-5DB9-A29C-BF223369AB42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\renderer">
+      <UniqueIdentifier>{D045E278-F581-520A-AFE4-F6B086EF66DD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\scene">
+      <UniqueIdentifier>{5CA9CFD0-DEFB-5FDA-A431-B803D676A696}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\shaders">
+      <UniqueIdentifier>{CF07A57A-8ECF-5435-903D-5F693A66AEDE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\window">
+      <UniqueIdentifier>{1FB3C5A6-06DB-5031-8AE8-4ED1D4E6F313}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor">
+      <UniqueIdentifier>{DF014E09-2582-58AC-940C-284B12E93A47}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor\glad">
+      <UniqueIdentifier>{6EC79708-4DAD-5D17-9ACC-5CF0B6A5E54A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor\glad\src">
+      <UniqueIdentifier>{0202187F-78A5-571C-A2C8-C13B9F843895}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{04F35E7C-7E2C-5C47-869E-164C6683A3C5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\game.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\assets\asset_manager.cpp">
+      <Filter>Core\src\assets</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\assets\stb_impl.cpp">
+      <Filter>Core\src\assets</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\assets\texture_data.cpp">
+      <Filter>Core\src\assets</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\camera\camera.cpp">
+      <Filter>Core\src\camera</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\renderer\shader.cpp">
+      <Filter>Core\src\renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\renderer\sprite_renderer.cpp">
+      <Filter>Core\src\renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\scene\scene_player.cpp">
+      <Filter>Core\src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\scene\scene_serializer.cpp">
+      <Filter>Core\src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\window\window.cpp">
+      <Filter>Core\src\window</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)vendor\glad\src\glad.c">
+      <Filter>Vendor\glad\src</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\game.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\assets\asset_manager.h">
+      <Filter>Core\src\assets</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\assets\texture_data.h">
+      <Filter>Core\src\assets</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\camera\camera.h">
+      <Filter>Core\src\camera</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\renderer\shader.h">
+      <Filter>Core\src\renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\renderer\sprite_renderer.h">
+      <Filter>Core\src\renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene.h">
+      <Filter>Core\src\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene_player.h">
+      <Filter>Core\src\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene_serializer.h">
+      <Filter>Core\src\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\scene\sprite.h">
+      <Filter>Core\src\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\window\window.h">
+      <Filter>Core\src\window</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="project.json">
+      <Filter>.</Filter>
+    </None>
+    <None Include="$(EngineRoot)Core\src\shaders\sprite.frag">
+      <Filter>Core\src\shaders</Filter>
+    </None>
+    <None Include="$(EngineRoot)Core\src\shaders\sprite.vert">
+      <Filter>Core\src\shaders</Filter>
+    </None>
+    <None Include="$(EngineRoot)Core\src\shaders\vertex_shader.glsl">
+      <Filter>Core\src\shaders</Filter>
+    </None>
+  </ItemGroup>
+</Project>

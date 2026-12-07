@@ -18,7 +18,7 @@ A Windows C++/OpenGL 2D level editor with a dockable viewport and an in-app scen
 - Visual Studio 2022 or later with Desktop development with C++, the v143 toolset, and a Windows SDK
 - Graphics support for an OpenGL 3.3 compatibility context
 - vcpkg packages: GLFW, GLM, and nlohmann-json
-- Vendor sources for Dear ImGui (with docking support), ImGuizmo, and stb_image; GLAD is bundled under `vendor/glad`
+- Vendor sources for Dear ImGui (with docking support), ImGuizmo, and stb_image; GLAD is bundled under `Engine/vendor/glad`
 
 ## 1. Clone the project
 
@@ -32,15 +32,15 @@ cd Tile2DEngine
 Download the vendor source dependencies into the cloned project:
 
 ```powershell
-git clone --branch docking https://github.com/ocornut/imgui.git vendor/imgui
-git clone https://github.com/CedricGuillemet/ImGuizmo.git vendor/ImGuizmo
+git clone --branch docking https://github.com/ocornut/imgui.git Engine/vendor/imgui
+git clone https://github.com/CedricGuillemet/ImGuizmo.git Engine/vendor/ImGuizmo
 ```
 
-These commands are for a fresh clone. ImGui and ImGuizmo must be downloaded explicitly because the repository does not currently have submodule configuration. GLAD and stb_image are already included. The current source does not use `vendor/aselib`, so no download is needed for it.
+These commands are for a fresh clone. ImGui and ImGuizmo must be downloaded explicitly because the repository does not currently have submodule configuration. GLAD and stb_image are already included. The current source does not use `Engine/vendor/aselib`, so no download is needed for it.
 
 ## 2. Install the remaining dependencies
 
-The project currently contains explicit paths to `C:\vcpkg`. For a new installation, run:
+Both projects default to the same vcpkg installation at `C:\vcpkg`. For a new installation, run:
 
 ```powershell
 git clone https://github.com/Microsoft/vcpkg.git C:\vcpkg
@@ -49,46 +49,56 @@ C:\vcpkg\vcpkg.exe install glfw3:x64-windows glm:x64-windows nlohmann-json:x64-w
 C:\vcpkg\vcpkg.exe integrate install
 ```
 
-If vcpkg is already installed elsewhere, update the `C:\vcpkg` include and library paths in `Tile2DEngine.vcxproj` to match. Setting `VCPKG_ROOT` alone does not replace these explicit paths.
+For a different installation, pass `/p:VcpkgRoot=D:\path\to\vcpkg\` to MSBuild or set the `VcpkgRoot` MSBuild property for both projects. The projects use explicit package paths and copy the matching GLFW DLL automatically; global vcpkg integration is not required.
 
-GLAD is compiled from `vendor/glad/src/glad.c`; a separate vcpkg GLAD package is not required.
+GLAD is compiled from `Engine/vendor/glad/src/glad.c`; a separate vcpkg GLAD package is not required.
 
 ## 3. Build
 
-1. Open `Tile2DEngine.sln` in Visual Studio.
-2. Select **Debug** and **x64**.
+1. Open `Engine/Engine.sln` for the editor or `Game/Game.sln` for the standalone game in Visual Studio.
+2. Select **Debug** or **Release**, and **x64**.
 3. Build the solution with **Ctrl+Shift+B**.
 
-Debug x64 is the configuration verified for the current project. Release and Win32 are listed in the solution, but do not currently have the equivalent C++20, include, and linker settings.
+`Engine/Engine.sln` contains only **Engine.vcxproj**, which builds the editor executable from the ordinary `Core/src` and `Editor/src` folders. `Game/Game.sln` contains only **Game.vcxproj**. Each executable compiles the same Core files in place through `Engine/Core/Core.sources.props`; there is no Core library project, source duplication, or project reference. Game compiles no editor or ImGui code. Debug and Release x64 use C++20 and the v143 toolset. Win32 is not supported.
 
 Alternatively, from a Visual Studio Developer PowerShell, with the repository root as the current directory:
 
 ```powershell
-msbuild .\Tile2DEngine.sln /t:Build /p:Configuration=Debug /p:Platform=x64 /p:PreferredToolArchitecture=x64 /m
+msbuild .\Engine\Engine.sln /t:Build /p:Configuration=Debug /p:Platform=x64 /p:PreferredToolArchitecture=x64 /m
+msbuild .\Game\Game.sln /t:Build /p:Configuration=Debug /p:Platform=x64 /m
 ```
 
-The executable is written to `x64\Debug\Tile2DEngine.exe`.
+Outputs are `bin\x64\Debug\Engine.exe` and `Game.exe`. Release outputs use `bin\x64\Release`. Intermediate files are isolated under `obj` per project and configuration.
 
 ## 4. Run
 
-Run from the **repository root**, where `Tile2DEngine.sln` and `src` are located. Assets and shaders use relative paths.
+In Visual Studio, open the desired solution and press **F5** or **Ctrl+F5**. The debugger working directory selects the bundled `Game` project as an example. To edit another game, change **Debugging > Working Directory** to that game's directory, or pass its directory in **Command Arguments**.
+
+From the repository root:
 
 ```powershell
-.\x64\Debug\Tile2DEngine.exe
+.\bin\x64\Debug\Engine.exe .\Game
+.\bin\x64\Debug\Game.exe .\Game
 ```
 
-In Visual Studio, set **Project Properties > Debugging > Working Directory** to `$(ProjectDir)` and press **F5** or **Ctrl+F5**.
+The optional argument selects a project directory; without it, the current working directory is used. It must contain `assets`. Maps are opened/saved in its `maps` directory, sprite/autotile definitions live under `assets`, and the main scene is configured in `project.json`. Paths saved by the editor are relative to that project. Existing maps and catalogs using older repository-prefixed paths still load without changing the binary format.
 
-The application opens the editor with a new scene. To edit the included sample, click **Open Scene** and open `starter_area.map`.
+Engine opens the editor with a new scene. To edit the included sample, click **Open Scene** and open `starter_area.map`. Game immediately loads the configured main scene; press **Esc** to exit.
 
 ### Preview a scene
 
 1. Open or create a scene and **Save** it.
-2. Choose **Set as Main Scene** in the top menu to store its path in `project.json`.
-3. Click **Play** to load that saved `.map` file.
+2. Choose **Set as Main Scene** to update the selected project's `project.json`.
+3. Click **Play** to load the saved `.map` using Core's shared scene playback.
 4. Click **Stop** or press **Esc** to return to the editor.
 
-On first launch, select a main scene before using Play. The editor creates `project.json` when you choose **Set as Main Scene** and saves panel layout in `imgui.ini`; both are local settings ignored by Git. Play loads the saved file, so save edits before previewing. The current entry point does not implement command-line `-game` or map-path arguments. Play currently renders the scene; gameplay updates are not implemented yet.
+Save edits before playing. Play preserves the existing scene preview; it does not execute a game's custom rules. Game-specific behavior belongs in `Game/src/game.cpp`, which extends shared playback. Core and Editor include no current-game source files. Physics, colliders, lighting and their editor controls are future features, not implemented by this restructuring.
+
+### Reuse Core and the editor for another game
+
+Create a separate C++ executable project with its own sources, `assets`, `maps`, and `project.json`. Import this engine's existing `Core/Core.sources.props` after the project's compiler settings and before `Microsoft.Cpp.targets`. That ordinary MSBuild file lists the shared Core sources and headers; it is not a Visual Studio project. Use C++20, the matching x64 vcpkg include/library settings, and link GLFW/OpenGL as the existing Game project does. Keep separate intermediate/output directories for each executable. No Core source files need copying.
+
+Run the same `Engine.exe "D:\Projects\AnotherGame"` to edit the new project. Engine resources remain separate from game data. Builds outside this repository can locate shaders through the original Core source location recorded by `/FC`; keep that engine source/resources directory available. This is a development layout, not a standalone distribution package.
 
 ### Editor controls
 
@@ -100,10 +110,10 @@ On first launch, select a main scene before using Play. The editor creates `proj
 
 ## Troubleshooting
 
-- **Missing textures, shaders, or project settings:** run from the repository root, not from `x64\Debug`.
-- **Missing vendor headers:** check that the vendor source directories described above are populated, including `vendor/glad/include`.
+- **Missing textures or project settings:** pass the directory containing the intended assets and project.json. **Missing shaders:** keep the engine resource directories available at their source location or in the repository tree above the executable.
+- **Missing vendor headers:** check that the vendor source directories described above are populated, including `Engine/vendor/glad/include`.
 - **Missing v143 toolset or Windows SDK:** install those components through Visual Studio Installer.
 - **Unresolved external symbols:** check the x64 vcpkg installation and the project's library paths and dependencies (`glfw3dll.lib` and `opengl32.lib`).
-- **Missing `glfw3.dll`:** vcpkg integration normally copies runtime DLLs next to the executable. If it does not, copy the DLL matching the linked GLFW library from your vcpkg installation into `x64\Debug`.
+- **Missing `glfw3.dll`:** rebuild the executable project; its build target copies the matching Debug or Release DLL from the selected vcpkg installation into the output directory.
 
 The current build setup targets Windows x64. Other platforms require a separate build configuration and dependency setup.

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <ItemGroup>
+    <Filter Include="Core">
+      <UniqueIdentifier>{96D7F96A-46F6-5C5E-90D1-227358678238}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src">
+      <UniqueIdentifier>{2912D1D9-D313-51ED-8AE0-241E300F7BA6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\assets">
+      <UniqueIdentifier>{F0676C24-0F98-5184-8B3A-2FE6BFEBE7F8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\camera">
+      <UniqueIdentifier>{1C01FC57-B479-5C0F-9E7E-82560EA17C45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\renderer">
+      <UniqueIdentifier>{FC75A148-13F1-5D83-87B7-FEEE18B1E4E4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\scene">
+      <UniqueIdentifier>{11B749EC-9CAB-5BD1-A2BC-6E73F0DB1E9F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\shaders">
+      <UniqueIdentifier>{BFC569CD-241E-5D46-9EB1-59A2456813A6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Core\src\window">
+      <UniqueIdentifier>{9E7A0436-2824-519B-9E0C-AF50F46DE088}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor">
+      <UniqueIdentifier>{2A44A546-EA0E-5809-AD82-C88FE414E7AB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\src">
+      <UniqueIdentifier>{590A3DFD-0F1F-56A2-B00A-AC483254AD21}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\src\editor_ui">
+      <UniqueIdentifier>{7E131130-3856-5E26-8289-E49FEB57C49D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Editor\src\shaders">
+      <UniqueIdentifier>{2E474D82-0689-590F-A505-193656EB2730}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor">
+      <UniqueIdentifier>{1DFFBA6A-FBE9-5C45-8638-D844A2A3F0A9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor\ImGuizmo">
+      <UniqueIdentifier>{63C72AA5-DCCD-551E-B1FA-1B61287B400D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor\glad">
+      <UniqueIdentifier>{5CDDFD17-BA65-5B57-B246-70DFE4E7AC8C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor\glad\src">
+      <UniqueIdentifier>{0C9BE5B3-1896-580F-835F-9337713C3C9A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor\imgui">
+      <UniqueIdentifier>{205E5E6A-E043-579F-A3F8-E2A236E03EB2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Vendor\imgui\backends">
+      <UniqueIdentifier>{3DDF97E0-F95D-5BFC-BB45-3B6DD6EC3A7F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Editor\src\application.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\autotile.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\editor.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\editor_history.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\editor_painting.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\editor_scene.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\editor_scene_drawing.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\editor_selection.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\editor_ui\asset_module.cpp">
+      <Filter>Editor\src\editor_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\editor_ui\editor_imgui.cpp">
+      <Filter>Editor\src\editor_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="Editor\src\main.cpp">
+      <Filter>Editor\src</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\backends\imgui_impl_glfw.cpp">
+      <Filter>Vendor\imgui\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\backends\imgui_impl_opengl3.cpp">
+      <Filter>Vendor\imgui\backends</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\imgui.cpp">
+      <Filter>Vendor\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\imgui_draw.cpp">
+      <Filter>Vendor\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\imgui_tables.cpp">
+      <Filter>Vendor\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\imgui_widgets.cpp">
+      <Filter>Vendor\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\ImGuizmo\ImGuizmo.cpp">
+      <Filter>Vendor\ImGuizmo</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\assets\asset_manager.cpp">
+      <Filter>Core\src\assets</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\assets\stb_impl.cpp">
+      <Filter>Core\src\assets</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\assets\texture_data.cpp">
+      <Filter>Core\src\assets</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\camera\camera.cpp">
+      <Filter>Core\src\camera</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\renderer\shader.cpp">
+      <Filter>Core\src\renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\renderer\sprite_renderer.cpp">
+      <Filter>Core\src\renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\scene\scene_player.cpp">
+      <Filter>Core\src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\scene\scene_serializer.cpp">
+      <Filter>Core\src\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)Core\src\window\window.cpp">
+      <Filter>Core\src\window</Filter>
+    </ClCompile>
+    <ClCompile Include="$(EngineRoot)vendor\glad\src\glad.c">
+      <Filter>Vendor\glad\src</Filter>
+    </ClCompile>
+    <ClCompile Include="Core\src\scene\scene.cpp" />
+    <ClCompile Include="Core\src\scene\sprite.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Editor\src\application.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\autotile.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_history.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_painting.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_scene.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_scene_drawing.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_selection.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_state.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_tools.h">
+      <Filter>Editor\src</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_ui\asset_module.h">
+      <Filter>Editor\src\editor_ui</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_ui\camera_module.h">
+      <Filter>Editor\src\editor_ui</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_ui\editor_imgui_modules.h">
+      <Filter>Editor\src\editor_ui</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_ui\grid_module.h">
+      <Filter>Editor\src\editor_ui</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_ui\layer_module.h">
+      <Filter>Editor\src\editor_ui</Filter>
+    </ClInclude>
+    <ClInclude Include="Editor\src\editor_ui\play_bar.h">
+      <Filter>Editor\src\editor_ui</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\assets\asset_manager.h">
+      <Filter>Core\src\assets</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\assets\texture_data.h">
+      <Filter>Core\src\assets</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\camera\camera.h">
+      <Filter>Core\src\camera</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\renderer\shader.h">
+      <Filter>Core\src\renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\renderer\sprite_renderer.h">
+      <Filter>Core\src\renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene.h">
+      <Filter>Core\src\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene_player.h">
+      <Filter>Core\src\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\scene\scene_serializer.h">
+      <Filter>Core\src\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\scene\sprite.h">
+      <Filter>Core\src\scene</Filter>
+    </ClInclude>
+    <ClInclude Include="$(EngineRoot)Core\src\window\window.h">
+      <Filter>Core\src\window</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Editor\src\shaders\grid.frag">
+      <Filter>Editor\src\shaders</Filter>
+    </None>
+    <None Include="Editor\src\shaders\grid.vert">
+      <Filter>Editor\src\shaders</Filter>
+    </None>
+    <None Include="$(EngineRoot)Core\src\shaders\sprite.frag">
+      <Filter>Core\src\shaders</Filter>
+    </None>
+    <None Include="$(EngineRoot)Core\src\shaders\sprite.vert">
+      <Filter>Core\src\shaders</Filter>
+    </None>
+    <None Include="$(EngineRoot)Core\src\shaders\vertex_shader.glsl">
+      <Filter>Core\src\shaders</Filter>
+    </None>
+  </ItemGroup>
+</Project>
