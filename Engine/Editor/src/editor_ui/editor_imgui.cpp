@@ -5,6 +5,110 @@
 #include <iostream>
 namespace fs = std::filesystem;
 
+static void renderEntityPhysics(EditorState& state, EditorHistory& history)
+{
+    if (state.editorMode != EditorMode::Select) return;
+    if (state.selectedEntityIds.size() != 1) return;
+
+    const int id = state.selectedEntityIds.front();
+
+    auto found = std::find_if(state.currentScene.entities.begin(), state.currentScene.entities.end(),
+        [id](const Entity& entity) { return entity.id == id; });
+
+    if (found == state.currentScene.entities.end()) return;
+
+    Entity& entity = *found;
+
+    const SpriteDefinition* sprite = AssetManager::ResolveSprite(entity.type);
+
+    if (!sprite || !AssetManager::IsSpriteValid(*sprite)) return;
+    if (!ImGui::CollapsingHeader("Object physics")) return;
+
+    ImGui::PushID(entity.id);
+
+    auto nextOverride = entity.physicsOverride;
+
+    bool useOverride = nextOverride.has_value();
+
+    if (ImGui::Checkbox("Override asset physics", &useOverride))
+    {
+        if (useOverride)
+        {
+            const auto* inherited = AssetManager::ResolvePhysics(entity);
+
+            nextOverride = inherited ? *inherited : Physics::PhysicsComponent{};
+        }
+        else
+        {
+            nextOverride.reset();
+        }
+    }
+
+    if (nextOverride.has_value())
+    {
+        auto& p = *nextOverride;
+
+        if (ImGui::Checkbox("Enable physics", &p.enabled))
+        {
+            if (p.enabled && (p.size.x <= 0.0f || p.size.y <= 0.0f))
+            {
+                p.size = { sprite->width / sprite->pixelsPerWorldUnit, sprite->height / sprite->pixelsPerWorldUnit };
+            }
+
+            if (p.enabled && p.radius <= 0.0f)
+                p.radius = std::min(p.size.x, p.size.y) * 0.5f;
+        }
+
+        if (p.enabled)
+        {
+            const char* bodyTypes[] = { "Static", "Kinematic", "Dynamic" };
+            int bodyType = static_cast<int>(p.body.type);
+
+            if (ImGui::Combo("Body type", &bodyType, bodyTypes, 3))
+                p.body.type = static_cast<b2BodyType>(bodyType);
+
+            const char* colliderTypes[] = { "Box", "Circle" };
+            int colliderType = static_cast<int>(p.colliderType);
+
+            if (ImGui::Combo("Collider type", &colliderType, colliderTypes, 2))
+                p.colliderType = static_cast<Physics::ColliderType>(colliderType);
+
+            if (p.colliderType == Physics::ColliderType::Box)
+                ImGui::DragFloat2("Size", &p.size.x, 0.1f, 0.1f, 10000.0f);
+            else
+                ImGui::DragFloat("Radius", &p.radius, 0.1f, 0.1f, 10000.0f);
+
+            ImGui::DragFloat2("Offset", &p.collider.offset.x, 0.1f);
+            ImGui::DragFloat("Density", &p.collider.density, 0.01f, 0.0f, 100.0f);
+            ImGui::DragFloat("Friction", &p.collider.friction, 0.01f, 0.0f, 1.0f);
+            ImGui::DragFloat("Restitution", &p.collider.restitution, 0.01f, 0.0f, 1.0f);
+
+            ImGui::DragFloat("Linear damping", &p.body.linearDamping, 0.01f, 0.0f, 100.0f);
+            ImGui::DragFloat("Angular damping", &p.body.angularDamping, 0.01f, 0.0f, 100.0f);
+            ImGui::DragFloat("Gravity scale", &p.body.gravityScale, 0.01f);
+
+            ImGui::Checkbox("Fixed rotation", &p.body.fixedRotation);
+            ImGui::Checkbox("Is sensor", &p.collider.isSensor);
+        }
+    }
+    else
+    {
+        ImGui::TextUnformatted("Inheriting asset physics.");
+    }
+
+    if (entity.physicsOverride != nextOverride)
+    {
+        history.beginObjectHistoryAction();
+        history.recordObjectBeforeChange(entity.id);
+
+        entity.physicsOverride = nextOverride;
+
+        history.commitObjectHistoryAction();
+    }
+
+    ImGui::PopID();
+}
+
 bool Editor::renderMainMenuBar() {
     bool requestPlay = false;
     // Keep these controls visible even when the asset panel is tall.
@@ -90,10 +194,12 @@ void Editor::renderImGuiPanel() {
         m_state.draggingRectangle = false;
         m_state.editorMode = static_cast<EditorMode>(selectedMode);
     }
+
+    ImGui::Checkbox("Show colliders", &m_state.showColliders);
+
     ImGui::BeginDisabled(
         m_state.paintingStroke || m_state.draggingRectangle
     );
-
     layers.render();
 
     ImGui::EndDisabled();
@@ -138,6 +244,7 @@ void Editor::renderImGuiPanel() {
     if (ImGui::Button("Redo")) {
         history.redoLastAction();
     }
+    renderEntityPhysics(m_state, history);
     // Save/Open dialogs
     openSceneDialog();
     saveSceneDialog();

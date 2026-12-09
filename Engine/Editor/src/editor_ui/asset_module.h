@@ -9,7 +9,7 @@
 #include <set>
 #include "assets/asset_manager.h"
 #include "scene/scene.h"
-
+#include "physics/physics_serialization.h"
 struct AssetModule : public EditorImguiModules<AssetModule> {
     std::vector<std::string>& assetList;
     std::string& selectedType;
@@ -38,15 +38,29 @@ struct AssetModule : public EditorImguiModules<AssetModule> {
     static int tileCount(int length, int offset, int tileSize, int spacing);
 
     // Locate complete grid tiles wholly contained in a selected interval.
-    static void tileRange(int start, int length, int imageLength,
-        int offset, int tileSize, int spacing, int& first, int& count);
+    static void tileRange(int start, int length, int imageLength, int offset, int tileSize, int spacing, int& first, int& count);
 
     bool selecting = false;
     int selectionStartX = 0;
     int selectionStartY = 0;
+
+    bool editingCollider = false;
+    bool draggingCollider = false;
+
+    bool physicsDirty = false;
+
+    bool movingCollider = false;
+    glm::vec2 colliderMoveOffset{};
+
+    ImVec2 colliderDragStart{};
+    Physics::PhysicsComponent* getSelectedPhysics();
+
+    void handleColliderEditing(const ImVec2& origin, bool hovered);
+    void drawColliderPreview(const ImVec2& origin);
+
 	//CONSTRUCTOR
     AssetModule(
-        std::vector<std::string>& assets,
+ std::vector<std::string>& assets,
         std::string& selected,
         std::string& selectedAuto,
         bool& autoEnabled
@@ -69,6 +83,6 @@ struct AssetModule : public EditorImguiModules<AssetModule> {
     void renderAutotilePanel();
     void useAutotileTexture(const std::string& name);
     void renderTerrainTransitions();
-
+    void renderPhysicsEditor();
 
 };

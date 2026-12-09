@@ -1,5 +1,7 @@
 #include "autotile.h"
 
+
+
 Autotile::Autotile() {
     maskToSprite.fill(-1);
 

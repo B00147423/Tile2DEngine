@@ -67,6 +67,11 @@ bool SceneSerializer::saveJSON(const Scene& scene, const std::string& path)
             { "flipX", e.flipX },
             { "flipY", e.flipY }
             });
+
+        if (e.physicsOverride.has_value())
+        {
+            j["entities"].back()["physicsOverride"] = Physics::Serialize(*e.physicsOverride);
+        }
     }
 
     std::ofstream file(path);
@@ -155,7 +160,14 @@ bool SceneSerializer::loadJSONImpl(Scene& scene, const std::string& path)
         ent.rotation = e.value("rotation", 0);
         ent.flipX = e.value("flipX", false);
         ent.flipY = e.value("flipY", false);
+
+        if (e.contains("physicsOverride"))
+        {
+            ent.physicsOverride = Physics::Deserialize(e.at("physicsOverride"));
+        }
+
         scene.entities.push_back(ent);
+
     }
     if (scene.grid.cols <= 0 || scene.grid.rows <= 0 ||
         static_cast<size_t>(scene.grid.cols) > 4'000'000u / scene.grid.rows) return false;
@@ -329,7 +341,7 @@ bool SceneSerializer::saveBinary(const Scene& scene, const std::string& path)
     // Version 7 returns to ordinary sprite-backed terrain cells.
     // Version 8 adds autotile group and variant to terrain cells.
     // Version 9: rotation/flips. Version 10: additional terrain layers.
-    int version = 10;
+    int version = 11;
     writeInt(out, version);
 
     writeString(out, scene.name);
@@ -353,6 +365,12 @@ bool SceneSerializer::saveBinary(const Scene& scene, const std::string& path)
         writeInt(out, e.rotation);
         writeInt(out, e.flipX ? 1 : 0);
         writeInt(out, e.flipY ? 1 : 0);
+        writeInt(out, e.physicsOverride.has_value() ? 1 : 0);
+
+        if (e.physicsOverride.has_value())
+        {
+            writeString(out, Physics::Serialize(*e.physicsOverride).dump());
+        }
     }
     writeInt(out, static_cast<int>(scene.terrain.size()));
 
@@ -392,7 +410,7 @@ bool SceneSerializer::loadBinaryImpl(Scene& scene, const std::string& path)
     if (!in.is_open()) return false;
 
     int version = readInt(in);
-    if (version < 1 || version > 10) {
+    if (version < 1 || version > 11) {
         return false; // future proofing - only support versions 1, 2, and 3
     }
 
@@ -446,6 +464,17 @@ bool SceneSerializer::loadBinaryImpl(Scene& scene, const std::string& path)
             e.flipX = readInt(in) != 0;
             e.flipY = readInt(in) != 0;
         }
+        if (version >= 11)
+        {
+            const bool hasOverride = readInt(in) != 0;
+
+            if (hasOverride)
+            {
+                const std::string data = readString(in);
+                e.physicsOverride = Physics::Deserialize(json::parse(data));
+            }
+        }
+
         scene.entities.push_back(e);
     }
     if (scene.grid.cols <= 0 || scene.grid.rows <= 0 ||

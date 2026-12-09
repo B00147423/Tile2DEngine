@@ -121,5 +121,5 @@ struct EditorState {
     bool autotileEnabled = false;
 
 
-
+    bool showColliders = true;
 };

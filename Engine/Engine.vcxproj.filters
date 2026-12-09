@@ -143,6 +143,9 @@
     </ClCompile>
     <ClCompile Include="Core\src\scene\scene.cpp" />
     <ClCompile Include="Core\src\scene\sprite.cpp" />
+    <ClCompile Include="Core\src\physics\physics_world.cpp" />
+    <ClCompile Include="Core\src\physics\physics_debug_renderer.cpp" />
+    <ClCompile Include="Core\src\physics\scene_physics.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Editor\src\application.h">
@@ -223,6 +226,11 @@
     <ClInclude Include="$(EngineRoot)Core\src\window\window.h">
       <Filter>Core\src\window</Filter>
     </ClInclude>
+    <ClInclude Include="Core\src\physics\physics_debug_renderer.h" />
+    <ClInclude Include="Core\src\physics\physics_world.h" />
+    <ClInclude Include="Core\src\physics\physics_component.h" />
+    <ClInclude Include="Core\src\physics\physics_serialization.h" />
+    <ClInclude Include="Core\src\physics\scene_physics.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Editor\src\shaders\grid.frag">

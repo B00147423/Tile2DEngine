@@ -26,6 +26,8 @@ bool ScenePlayer::loadMainScene(const std::string& mainScenePath, std::string& e
         entityDrawsBefore);
     scene.name = std::filesystem::path(mainScenePath).stem().string();
     runtimeScene = std::move(scene);
+    m_physics.Build(runtimeScene);
+
     const auto bounds = runtimeScene.terrainBounds();
     runtimeCamera.setPosition(
         (bounds.left + runtimeScene.grid.cols * 0.5f) * runtimeScene.grid.cellWidth,
@@ -43,6 +45,9 @@ bool ScenePlayer::loadMainScene(const std::string& mainScenePath, std::string& e
 void ScenePlayer::update(float deltaSeconds) {
     // Shared simulation updates belong here; game rules stay in the game project.
     (void)deltaSeconds;
+    if (!loaded) return;
+
+    m_physics.Update(runtimeScene, deltaSeconds);
 }
 
 void ScenePlayer::render(int width, int height) {
@@ -58,11 +63,13 @@ void ScenePlayer::render(int width, int height) {
     }
     glViewport((width - viewWidth) / 2, (height - viewHeight) / 2, viewWidth, viewHeight);
     runtimeCamera.resize(viewWidth, viewHeight);
-    m_renderer.drawScene(runtimeScene, runtimeCamera.getProjection(),
-        runtimeScene.grid.cellWidth, runtimeScene.grid.cellHeight);
+
+
+    m_renderer.drawScene(runtimeScene, runtimeCamera.getProjection(), runtimeScene.grid.cellWidth, runtimeScene.grid.cellHeight);
 }
 
 void ScenePlayer::stop() {
     runtimeScene = Scene{};
     loaded = false;
+    m_physics.Clear();
 }

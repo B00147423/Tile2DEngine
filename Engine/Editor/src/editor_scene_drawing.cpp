@@ -225,10 +225,65 @@ void EditorSceneDrawing::render() {
     glDisable(GL_SCISSOR_TEST);
     glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
+
+
     drawInfiniteGrid();
     drawEntities();
     drawPlacementPreview();
+
+    drawPhysicsColliders();
+
     drawSelectionHighlight();
     drawSelectionBox();
+
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
+}
+
+void EditorSceneDrawing::drawPhysicsColliders()
+{
+    if (!m_state.showColliders) return;
+
+    if (!m_physicsDebugInitialized)
+    {
+        m_physicsDebugRenderer.Init();
+
+        m_physicsDebugInitialized = true;
+    }
+
+    std::unordered_map<int, Physics::PhysicsComponent> currentSettings;
+
+    for (const Entity& entity : m_state.currentScene.entities)
+    {
+        const auto* physics = AssetManager::ResolvePhysics(entity);
+
+        if (physics && physics->enabled)
+        {
+            currentSettings.emplace(entity.id, *physics);
+        }
+    }
+
+    const bool changed =
+        m_previousPhysicsEntities != m_state.currentScene.entities ||
+        m_previousPhysicsSettings != currentSettings ||
+        m_previousCellWidth != m_state.cellWidth ||
+        m_previousCellHeight != m_state.cellHeight;
+
+    if (changed || !m_previewPhysics.GetWorld())
+    {
+        m_previewPhysics.Build(m_state.currentScene);
+
+        m_previousPhysicsEntities = m_state.currentScene.entities;
+
+        m_previousPhysicsSettings = std::move(currentSettings);
+
+        m_previousCellWidth = m_state.cellWidth;
+        m_previousCellHeight = m_state.cellHeight;
+    }
+
+    const auto* world = m_previewPhysics.GetWorld();
+
+    if (world)
+    {
+        m_physicsDebugRenderer.Draw(*world, m_state.m_camera.getProjection());
+    }
 }

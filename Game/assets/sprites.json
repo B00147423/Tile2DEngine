@@ -39,6 +39,20 @@
       ]
     },
     {
+      "columns": 12,
+      "connectedGroups": [],
+      "name": "47TILESET_Purple",
+      "offsetX": 0,
+      "offsetY": 0,
+      "spacingX": 0,
+      "spacingY": 0,
+      "terrainType": 1,
+      "texture": "assets/47TILESET_Purple.png",
+      "tileHeight": 16,
+      "tileWidth": 16,
+      "transitions": []
+    },
+    {
       "columns": 8,
       "connectedGroups": [],
       "name": "Tileset",
@@ -58,24 +72,222 @@
       ]
     },
     {
-      "columns": 12,
+      "columns": 8,
       "connectedGroups": [],
-      "name": "47TILESET_Purple",
+      "name": "Tree1",
       "offsetX": 0,
       "offsetY": 0,
       "spacingX": 0,
       "spacingY": 0,
       "terrainType": 1,
-      "texture": "assets/47TILESET_Purple.png",
+      "texture": "assets/Tree1.png",
       "tileHeight": 16,
       "tileWidth": 16,
       "transitions": []
     }
   ],
+  "regionPhysics": {
+    "@paint-region:[\"assets/tile-B-01.png\",0,0,96,112,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/tile-B-01.png\",0,0,96,96,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": true,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": -5.5,
+        "offsetY": 5.75,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": true,
+      "height": 67.5,
+      "radius": 8.0,
+      "width": 52.0
+    },
+    "@paint-region:[\"assets/tile-B-01.png\",16,16,64,80,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/tile-B-01.png\",32,48,16,16,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/tile-B-01.png\",48,32,16,16,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/tile-B-01.png\",80,80,16,16,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    }
+  },
   "sprites": [
     {
       "height": 137,
       "name": "16pxTerrainTile",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
@@ -88,6 +300,34 @@
     {
       "height": 137,
       "name": "16pxTerrainTile_sprite",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
@@ -100,6 +340,34 @@
     {
       "height": 63,
       "name": "Tree2_sprite_x8_y1",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
@@ -112,6 +380,34 @@
     {
       "height": 768,
       "name": "tile-B-01",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
@@ -124,6 +420,34 @@
     {
       "height": 96,
       "name": "tile-B-01_sprite",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
@@ -136,6 +460,34 @@
     {
       "height": 48,
       "name": "tile-B-01_sprite_2",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
@@ -146,8 +498,76 @@
       "y": 480
     },
     {
+      "height": 35,
+      "name": "tile-B-01_sprite_3",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
+      "pivotX": 0.0,
+      "pivotY": 0.0,
+      "pixelsPerWorldUnit": 1.0,
+      "terrainType": 0,
+      "texture": "assets/tile-B-01.png",
+      "width": 40,
+      "x": 532,
+      "y": 535
+    },
+    {
       "height": 64,
       "name": "tile-B-01_sprite_x144_y176",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
@@ -160,6 +580,34 @@
     {
       "height": 96,
       "name": "tile-B-01_sprite_x3_y143",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,
@@ -172,6 +620,34 @@
     {
       "height": 92,
       "name": "tile-B-01_sprite_x47_y146",
+      "physics": {
+        "body": {
+          "angularDamping": 0.0,
+          "fixedRotation": false,
+          "gravityScale": 1.0,
+          "linearDamping": 0.0,
+          "rotation": 0.0,
+          "type": 2
+        },
+        "collider": {
+          "categoryBits": 1,
+          "density": 1.0,
+          "enableContactEvents": true,
+          "enableSensorEvents": true,
+          "friction": 0.30000001192092896,
+          "groupIndex": 0,
+          "isSensor": false,
+          "maskBits": 18446744073709551615,
+          "offsetX": 0.0,
+          "offsetY": 0.0,
+          "restitution": 0.0
+        },
+        "colliderType": 0,
+        "enabled": false,
+        "height": 16.0,
+        "radius": 8.0,
+        "width": 16.0
+      },
       "pivotX": 0.0,
       "pivotY": 0.0,
       "pixelsPerWorldUnit": 1.0,

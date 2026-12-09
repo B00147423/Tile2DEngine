@@ -11,7 +11,8 @@
 #include <iostream>
 #include <mutex>
 #include <unordered_set>
-
+#include "physics/physics_component.h"
+#include "physics/physics_serialization.h"
 struct AutotileSet {
     std::string name;
     std::string textureName;
@@ -24,6 +25,8 @@ struct AutotileSet {
     int offsetY = 0;
     int spacingX = 0;
     int spacingY = 0;
+
+
 
     std::vector<int> spriteIndices;
     std::unordered_set<std::string> connectedGroups;
@@ -40,8 +43,12 @@ public:
     static std::string EnginePath(const std::string& relativePath);
     static std::string ProjectRelativePath(const std::string& path);
     static std::vector<std::string> LoadProjectAssets(std::string& message);
+
+
     static bool IsSpriteValid(const SpriteDefinition& sprite);
     static std::map<std::string, SpriteDefinition> sprites;
+    static std::unordered_map<std::string, Physics::PhysicsComponent> regionPhysics;
+
     inline static std::unordered_map<std::string, AutotileSet> autotileSets;
     static SpriteDefinition GetAutotileSprite(const AutotileSet& set, int index);
     static bool IsAutotileTexture(const std::string& texturePath);
@@ -60,6 +67,10 @@ public:
     static SpriteDefinition ResolveTerrainSprite(const AutotileSet& set, const Scene& scene, int column, int row, int layer, int spriteIndex);
 
 
+
+    static Physics::PhysicsComponent& GetRegionPhysics(const std::string& name);
+
+    static const Physics::PhysicsComponent* ResolvePhysics(const Entity& entity);
 private:
     inline static std::map<std::string, SpriteDefinition> m_paintRegions;
     static std::unordered_map<std::string, TextureData> m_cpuTextures;

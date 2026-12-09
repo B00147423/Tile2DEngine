@@ -99,8 +99,15 @@ bool AssetModule::saveDefinitions() {
             { "pivotX", set.pivotX },
             { "pivotY", set.pivotY },
             { "pixelsPerWorldUnit", set.pixelsPerWorldUnit },
-            { "terrainType", static_cast<int>(set.terrainType) }
+            { "terrainType", static_cast<int>(set.terrainType) },
+            { "physics", Physics::Serialize(set.physics) }
             });
+    }
+    root["regionPhysics"] = nlohmann::json::object();
+
+    for (const auto& [key, physics] : AssetManager::regionPhysics)
+    {
+        root["regionPhysics"][key] = Physics::Serialize(physics);
     }
 
     std::ofstream output("assets/sprites.json");
@@ -275,7 +282,7 @@ void AssetModule::renderImpl()
         ImGui::TextWrapped("%s", message.c_str());
 }
 
-void AssetModule::renderEditorWindow() 
+void AssetModule::renderEditorWindow()
 {
     ImGui::TextWrapped("Select a tile or region, then paint in the world beside this panel.");
     ImGui::Checkbox("Paint selected grid region", &paintSelection);
@@ -314,53 +321,53 @@ void AssetModule::renderEditorWindow()
     }
 
     if (ImGui::CollapsingHeader("Sprite properties")) {
-    ImGui::InputText(
-        "Sprite name",
-        spriteName,
-        sizeof(spriteName)
-    );
+        ImGui::InputText(
+            "Sprite name",
+            spriteName,
+            sizeof(spriteName)
+        );
 
-    int rectangle[4] = {
-        draft.x, draft.y, draft.width, draft.height
-    };
+        int rectangle[4] = {
+            draft.x, draft.y, draft.width, draft.height
+        };
 
-    if (ImGui::InputInt4("X / Y / Width / Height", rectangle)) {
-        draft.x = rectangle[0];
-        draft.y = rectangle[1];
-        draft.width = rectangle[2];
-        draft.height = rectangle[3];
-    }
+        if (ImGui::InputInt4("X / Y / Width / Height", rectangle)) {
+            draft.x = rectangle[0];
+            draft.y = rectangle[1];
+            draft.width = rectangle[2];
+            draft.height = rectangle[3];
+        }
 
-    float pivot[2] = { draft.pivotX, draft.pivotY };
+        float pivot[2] = { draft.pivotX, draft.pivotY };
 
-    if (ImGui::InputFloat2("Pivot X / Y", pivot)) {
-        draft.pivotX = pivot[0];
-        draft.pivotY = pivot[1];
-    }
+        if (ImGui::InputFloat2("Pivot X / Y", pivot)) {
+            draft.pivotX = pivot[0];
+            draft.pivotY = pivot[1];
+        }
 
-    if (ImGui::Button("Bottom-left pivot")) {
-        draft.pivotX = 0.0f;
-        draft.pivotY = 0.0f;
-    }
+        if (ImGui::Button("Bottom-left pivot")) {
+            draft.pivotX = 0.0f;
+            draft.pivotY = 0.0f;
+        }
 
-    ImGui::SameLine();
+        ImGui::SameLine();
 
-    if (ImGui::Button("Bottom-centre pivot")) {
-        draft.pivotX = draft.width * 0.5f;
-        draft.pivotY = 0.0f;
-    }
+        if (ImGui::Button("Bottom-centre pivot")) {
+            draft.pivotX = draft.width * 0.5f;
+            draft.pivotY = 0.0f;
+        }
 
-    ImGui::SameLine();
+        ImGui::SameLine();
 
-    if (ImGui::Button("Centre pivot")) {
-        draft.pivotX = draft.width * 0.5f;
-        draft.pivotY = draft.height * 0.5f;
-    }
+        if (ImGui::Button("Centre pivot")) {
+            draft.pivotX = draft.width * 0.5f;
+            draft.pivotY = draft.height * 0.5f;
+        }
 
-    ImGui::InputFloat(
-        "Pixels per world unit",
-        &draft.pixelsPerWorldUnit
-    );
+        ImGui::InputFloat(
+            "Pixels per world unit",
+            &draft.pixelsPerWorldUnit
+        );
 
     }
 
@@ -369,30 +376,53 @@ void AssetModule::renderEditorWindow()
     if (ImGui::Checkbox("Grid selection", &gridSelection))
         selecting = false;
     if (ImGui::CollapsingHeader("Grid settings")) {
-    bool gridChanged = ImGui::InputInt("Tile width (pixels)", &sliceWidth);
-    gridChanged |= ImGui::InputInt("Tile height (pixels)", &sliceHeight);
-    gridChanged |= ImGui::InputInt("Offset X (pixels)", &gridOffsetX);
-    gridChanged |= ImGui::InputInt("Offset Y (pixels)", &gridOffsetY);
-    gridChanged |= ImGui::InputInt("Spacing X (pixels)", &gridSpacingX);
-    gridChanged |= ImGui::InputInt("Spacing Y (pixels)", &gridSpacingY);
-    sliceWidth = std::clamp(sliceWidth, 1, 65536);
-    sliceHeight = std::clamp(sliceHeight, 1, 65536);
-    gridOffsetX = std::clamp(gridOffsetX, 0, 65536);
-    gridOffsetY = std::clamp(gridOffsetY, 0, 65536);
-    gridSpacingX = std::clamp(gridSpacingX, 0, 65536);
-    gridSpacingY = std::clamp(gridSpacingY, 0, 65536);
-    if (gridChanged) selecting = false;
+        bool gridChanged = ImGui::InputInt("Tile width (pixels)", &sliceWidth);
+        gridChanged |= ImGui::InputInt("Tile height (pixels)", &sliceHeight);
+        gridChanged |= ImGui::InputInt("Offset X (pixels)", &gridOffsetX);
+        gridChanged |= ImGui::InputInt("Offset Y (pixels)", &gridOffsetY);
+        gridChanged |= ImGui::InputInt("Spacing X (pixels)", &gridSpacingX);
+        gridChanged |= ImGui::InputInt("Spacing Y (pixels)", &gridSpacingY);
+        sliceWidth = std::clamp(sliceWidth, 1, 65536);
+        sliceHeight = std::clamp(sliceHeight, 1, 65536);
+        gridOffsetX = std::clamp(gridOffsetX, 0, 65536);
+        gridOffsetY = std::clamp(gridOffsetY, 0, 65536);
+        gridSpacingX = std::clamp(gridSpacingX, 0, 65536);
+        gridSpacingY = std::clamp(gridSpacingY, 0, 65536);
+        if (gridChanged) selecting = false;
     }
 
     ImGui::TextUnformatted(
         gridSelection
-            ? "Click a tile or drag across tiles. Right-click: set pivot."
-            : "Left-drag: select pixels. Right-click: set pivot."
+        ? "Click a tile or drag across tiles. Right-click: set pivot."
+        : "Left-drag: select pixels. Right-click: set pivot."
     );
 
     const TextureData* texture = AssetManager::GetTextureData(draft.texturePath);
 
     const GLuint textureID = AssetManager::GetGPUHandle(draft.texturePath);
+
+
+    auto* selectedPhysics = getSelectedPhysics();
+
+    if (selectedPhysics && selectedPhysics->enabled)
+    {
+        if (ImGui::Checkbox("Edit collider", &editingCollider))
+        {
+            selecting = false;
+            draggingCollider = false;
+            movingCollider = false;
+        }
+
+        if (editingCollider)
+            ImGui::TextUnformatted("Left drag: resize. Right drag: move.");
+    }
+    else
+    {
+        editingCollider = false;
+        draggingCollider = false;
+        movingCollider = false;
+    }
+
 
     const bool canvasVisible = ImGui::BeginChild(
         "TextureCanvas",
@@ -432,12 +462,12 @@ void AssetModule::renderEditorWindow()
             const float left = origin.x + gridOffsetX * previewZoom;
             const float top = origin.y + gridOffsetY * previewZoom;
             const float right = left + ((gridColumns - 1) * strideX + sliceWidth) * previewZoom;
-            const float bottom = top +((gridRows - 1) * strideY + sliceHeight) * previewZoom;
+            const float bottom = top + ((gridRows - 1) * strideY + sliceHeight) * previewZoom;
             const float stepX = strideX * previewZoom;
             const float stepY = strideY * previewZoom;
 
-            const int firstColumn = std::max(0, static_cast<int>(  std::floor((clipMin.x - left) / stepX)));
-            const int lastColumn = std::min(gridColumns - 1, static_cast<int>( std::floor((clipMax.x - left) / stepX)));
+            const int firstColumn = std::max(0, static_cast<int>(std::floor((clipMin.x - left) / stepX)));
+            const int lastColumn = std::min(gridColumns - 1, static_cast<int>(std::floor((clipMax.x - left) / stepX)));
             const int firstRow = std::max(0, static_cast<int>(std::floor((clipMin.y - top) / stepY)));
             const int lastRow = std::min(gridRows - 1, static_cast<int>(std::floor((clipMax.y - top) / stepY)));
 
@@ -482,8 +512,8 @@ void AssetModule::renderEditorWindow()
             (mx - gridOffsetX) % strideX < sliceWidth &&
             (my - gridOffsetY) % strideY < sliceHeight;
 
-        if (hovered && ImGui::IsMouseClicked(0) &&
-            (!gridSelection || onGridTile)) {
+        if (!editingCollider && hovered && ImGui::IsMouseClicked(0) && (!gridSelection || onGridTile))
+        {
             selecting = true;
             selectionStartX = mx;
             selectionStartY = my;
@@ -492,127 +522,126 @@ void AssetModule::renderEditorWindow()
             draft.pivotY = 0.0f;
         }
 
-        if (selecting) {
-            draft.x = std::min(selectionStartX, mx);
-            draft.y = std::min(selectionStartY, my);
+        if (selecting && !editingCollider) 
+        {
+                draft.x = std::min(selectionStartX, mx);
+                draft.y = std::min(selectionStartY, my);
 
-            draft.width =
-                std::abs(mx - selectionStartX) + 1;
+                draft.width = std::abs(mx - selectionStartX) + 1;
 
-            draft.height =
-                std::abs(my - selectionStartY) + 1;
+                draft.height = std::abs(my - selectionStartY) + 1;
 
-            if (gridSelection) {
-                const int firstColumn = (selectionStartX - gridOffsetX) / strideX;
-                const int firstRow = (selectionStartY - gridOffsetY) / strideY;
-                const int column = std::clamp((mx - gridOffsetX) / strideX,
-                    0, gridColumns - 1);
-                const int row = std::clamp((my - gridOffsetY) / strideY,
-                    0, gridRows - 1);
-                draft.x = gridOffsetX + std::min(firstColumn, column) * strideX;
-                draft.y = gridOffsetY + std::min(firstRow, row) * strideY;
-                draft.width = std::abs(column - firstColumn) * strideX + sliceWidth;
-                draft.height = std::abs(row - firstRow) * strideY + sliceHeight;
-            }
+                if (gridSelection) {
+                    const int firstColumn = (selectionStartX - gridOffsetX) / strideX;
+                    const int firstRow = (selectionStartY - gridOffsetY) / strideY;
+                    const int column = std::clamp((mx - gridOffsetX) / strideX, 0, gridColumns - 1);
+                    const int row = std::clamp((my - gridOffsetY) / strideY, 0, gridRows - 1);
 
-            if (!ImGui::IsMouseDown(0)) {
-                selecting = false;
-                if (paintSelection && valid(draft)) {
-                    selectedType = AssetManager::PaintRegionKey(draft);
-                    selectedSprites.clear();
-                    selectedAutotile.clear();
-                    autotileEnabled = false;
-                    message.clear();
+                    draft.x = gridOffsetX + std::min(firstColumn, column) * strideX;
+                    draft.y = gridOffsetY + std::min(firstRow, row) * strideY;
+                    draft.width = std::abs(column - firstColumn) * strideX + sliceWidth;
+                    draft.height = std::abs(row - firstRow) * strideY + sliceHeight;
+                }
+
+                if (!ImGui::IsMouseDown(0)) {
+                    selecting = false;
+                    if (paintSelection && valid(draft)) {
+                        selectedType = AssetManager::PaintRegionKey(draft);
+                        selectedSprites.clear();
+                        selectedAutotile.clear();
+                        autotileEnabled = false;
+                        message.clear();
+                    }
                 }
             }
+
+            if (!editingCollider && hovered && ImGui::IsMouseClicked(1)) {
+                draft.pivotX = std::clamp(
+                    pixelX - draft.x,
+                    0.0f,
+                    static_cast<float>(draft.width)
+                );
+
+                draft.pivotY = std::clamp(
+                    draft.y + draft.height - pixelY,
+                    0.0f,
+                    static_cast<float>(draft.height)
+                );
+            }
+
+            if (valid(draft)) {
+                ImDrawList* draw = ImGui::GetWindowDrawList();
+
+                const ImVec2 topLeft(
+                    origin.x + draft.x * previewZoom,
+                    origin.y + draft.y * previewZoom
+                );
+
+                const ImVec2 bottomRight(
+                    topLeft.x + draft.width * previewZoom,
+                    topLeft.y + draft.height * previewZoom
+                );
+
+                draw->AddRect(topLeft, bottomRight, IM_COL32(255, 220, 0, 255), 0.0f, 0, 2.0f);
+
+                const ImVec2 pivotPosition(
+                    topLeft.x + draft.pivotX * previewZoom,
+                    bottomRight.y - draft.pivotY * previewZoom
+                );
+
+                draw->AddCircleFilled(pivotPosition, 4.0f, IM_COL32(255, 60, 60, 255));
+            }
+            handleColliderEditing(origin, hovered);
+            drawColliderPreview(origin);
         }
 
-        if (hovered && ImGui::IsMouseClicked(1)) {
-            draft.pivotX = std::clamp(
-                pixelX - draft.x,
-                0.0f,
-                static_cast<float>(draft.width)
-            );
+        ImGui::EndChild();
 
-            draft.pivotY = std::clamp(
-                draft.y + draft.height - pixelY,
-                0.0f,
-                static_cast<float>(draft.height)
-            );
+        //if (ImGui::Button("Create Sprite")) {
+        //    if (spriteName[0] == '\0' || !valid(draft)) {
+        //        message = "Enter a name and a valid rectangle/scale.";
+        //    }
+        //    else {
+        //        const std::string name = unusedSpriteName(sprites, spriteName);
+        //        sprites.emplace(name, draft);
+        //        selectSprite(name);
+        //        saveDefinitions();
+        //    }
+        //}
+
+        //ImGui::SameLine();
+        //ImGui::BeginDisabled(sprites.find(spriteName) == sprites.end());
+        //if (ImGui::Button("Update Existing Sprite")) {
+        //    if (!valid(draft)) {
+        //        message = "Enter a valid rectangle/scale.";
+        //    }
+        //    else {
+        //        sprites.at(spriteName) = draft;
+        //        selectSprite(spriteName);
+        //        saveDefinitions();
+        //    }
+        //}
+        //ImGui::EndDisabled();
+
+        //ImGui::TextUnformatted(
+        //    "Create keeps existing sprites. Update changes all placements using that name."
+        //);
+
+        renderPhysicsEditor();
+
+        if (physicsDirty && !draggingCollider && !movingCollider && !ImGui::IsAnyItemActive())
+        {
+            if (saveDefinitions())
+                physicsDirty = false;
         }
-
-        if (valid(draft)) {
-            ImDrawList* draw = ImGui::GetWindowDrawList();
-
-            const ImVec2 topLeft(
-                origin.x + draft.x * previewZoom,
-                origin.y + draft.y * previewZoom
-            );
-
-            const ImVec2 bottomRight(
-                topLeft.x + draft.width * previewZoom,
-                topLeft.y + draft.height * previewZoom
-            );
-
-            draw->AddRect(
-                topLeft,
-                bottomRight,
-                IM_COL32(255, 220, 0, 255),
-                0.0f,
-                0,
-                2.0f
-            );
-
-            const ImVec2 pivotPosition(
-                topLeft.x + draft.pivotX * previewZoom,
-                bottomRight.y - draft.pivotY * previewZoom
-            );
-
-            draw->AddCircleFilled(
-                pivotPosition,
-                4.0f,
-                IM_COL32(255, 60, 60, 255)
-            );
-        }
-    }
-
-    ImGui::EndChild();
-
-    if (ImGui::Button("Create Sprite")) {
-        if (spriteName[0] == '\0' || !valid(draft)) {
-            message = "Enter a name and a valid rectangle/scale.";
-        }
-        else {
-            const std::string name = unusedSpriteName(sprites, spriteName);
-            sprites.emplace(name, draft);
-            selectSprite(name);
-            saveDefinitions();
-        }
-    }
-
-    ImGui::SameLine();
-    ImGui::BeginDisabled(sprites.find(spriteName) == sprites.end());
-    if (ImGui::Button("Update Existing Sprite")) {
-        if (!valid(draft)) {
-            message = "Enter a valid rectangle/scale.";
-        } else {
-            sprites.at(spriteName) = draft;
-            selectSprite(spriteName);
-            saveDefinitions();
-        }
-    }
-    ImGui::EndDisabled();
-
-    ImGui::TextUnformatted(
-        "Create keeps existing sprites. Update changes all placements using that name."
-    );
-
-    if (ImGui::Button("Save definitions"))
-        saveDefinitions();
-
-    if (!message.empty())
-        ImGui::TextWrapped("%s", message.c_str());
+        //if (ImGui::Button("Save definitions")) {
+        //    saveDefinitions();
+        //}
+            
+        //if (!message.empty()) ImGui::TextWrapped("%s", message.c_str());
+    
 }
+
 void AssetModule::renderPlacementTypeEditor() {
     const SpriteDefinition* current = nullptr;
     if (const auto selected = sprites.find(selectedType); selected != sprites.end())
@@ -864,8 +893,7 @@ void AssetModule::renderTerrainTransitions() {
 
         const auto target = static_cast<TerrainType>(i);
 
-        if (target == set.terrainType)
-            continue;
+        if (target == set.terrainType) continue;
 
         ImGui::PushID(i);
 
@@ -905,4 +933,231 @@ void AssetModule::renderTerrainTransitions() {
     if (ImGui::Button("Save Terrain Transitions")) {
         saveDefinitions();
     }
+}
+
+void AssetModule::renderPhysicsEditor()
+{
+    const SpriteDefinition* sprite = AssetManager::ResolveSprite(selectedType);
+
+    if (!sprite || !valid(*sprite)) return;
+    if (sprite->terrainType != TerrainType::Empty) return;
+    if (!ImGui::CollapsingHeader("Physics")) return;
+
+    Physics::PhysicsComponent* physics = nullptr;
+
+
+    if (selectedType.starts_with("@paint-region:"))
+    {
+        physics = &AssetManager::GetRegionPhysics(selectedType);
+    }
+    else
+    {
+        auto selected = sprites.find(selectedType);
+
+        if (selected == sprites.end()) return;
+
+        physics = &selected->second.physics;
+    }
+    const Physics::PhysicsComponent previousPhysics = *physics;
+
+
+    if (ImGui::Checkbox("Enable physics", &physics->enabled))
+    {
+        if (physics->enabled)
+        {
+            if (physics->size.x <= 0.0f || physics->size.y <= 0.0f)
+            {
+                physics->size.x = sprite->width / sprite->pixelsPerWorldUnit;
+                physics->size.y = sprite->height / sprite->pixelsPerWorldUnit;
+            }
+
+            if (physics->radius <= 0.0f)
+                physics->radius = std::min(physics->size.x, physics->size.y) * 0.5f;
+        }
+    }
+
+    if (!physics->enabled)
+    {
+        if (previousPhysics != *physics)
+            physicsDirty = true;
+
+        return;
+    }
+
+    const char* bodyTypes[] = { "Static", "Kinematic", "Dynamic" };
+
+    int bodyType = static_cast<int>(physics->body.type);
+
+    if (ImGui::Combo("Body type", &bodyType, bodyTypes, 3))
+        physics->body.type = static_cast<b2BodyType>(bodyType);
+
+    const char* colliderTypes[] = { "Box", "Circle" };
+
+    int colliderType = static_cast<int>(physics->colliderType);
+
+    if (ImGui::Combo("Collider type", &colliderType, colliderTypes, 2))
+        physics->colliderType = static_cast<Physics::ColliderType>(colliderType);
+
+    if (physics->colliderType == Physics::ColliderType::Box)
+    {
+        ImGui::DragFloat2("Size", &physics->size.x, 0.1f, 0.1f, 10000.0f);
+    }
+    else
+    {
+        ImGui::DragFloat("Radius", &physics->radius, 0.1f, 0.1f, 10000.0f);
+    }
+
+    ImGui::DragFloat2("Offset", &physics->collider.offset.x, 0.1f);
+
+    ImGui::DragFloat("Density", &physics->collider.density, 0.01f, 0.0f, 100.0f);
+    ImGui::DragFloat("Friction", &physics->collider.friction, 0.01f, 0.0f, 1.0f);
+    ImGui::DragFloat("Restitution", &physics->collider.restitution, 0.01f, 0.0f, 1.0f);
+
+    ImGui::DragFloat("Linear damping", &physics->body.linearDamping, 0.01f, 0.0f, 100.0f);
+    ImGui::DragFloat("Angular damping", &physics->body.angularDamping, 0.01f, 0.0f, 100.0f);
+    ImGui::DragFloat("Gravity scale", &physics->body.gravityScale, 0.01f);
+
+    ImGui::Checkbox("Fixed rotation", &physics->body.fixedRotation);
+    ImGui::Checkbox("Is sensor", &physics->collider.isSensor);
+
+    if (previousPhysics != *physics)  physicsDirty = true;
+}
+
+Physics::PhysicsComponent* AssetModule::getSelectedPhysics()
+{
+    if (selectedType.starts_with("@paint-region:"))
+        return &AssetManager::GetRegionPhysics(selectedType);
+
+    auto selected = sprites.find(selectedType);
+
+    if (selected == sprites.end()) return nullptr;
+
+    return &selected->second.physics;
+}
+
+void AssetModule::handleColliderEditing(const ImVec2& origin, bool hovered)
+{
+    if (!editingCollider)
+    {
+        draggingCollider = false;
+        movingCollider = false;
+        return;
+    }
+
+    const SpriteDefinition* sprite = AssetManager::ResolveSprite(selectedType);
+
+    auto* physics = getSelectedPhysics();
+
+    const Physics::PhysicsComponent previousPhysics = *physics;
+
+    if (!sprite || !physics || !physics->enabled || sprite->texturePath != draft.texturePath) return;
+
+    const float scale = previewZoom * sprite->pixelsPerWorldUnit;
+
+    if (scale <= 0.0f) return;
+
+    const ImVec2 centre(
+        origin.x + (sprite->x + sprite->width * 0.5f) * previewZoom,
+        origin.y + (sprite->y + sprite->height * 0.5f) * previewZoom
+    );
+
+    const ImVec2 mouse = ImGui::GetMousePos();
+
+    // Start drawing or resizing the collider.
+    if (hovered && ImGui::IsMouseClicked(0))
+    {
+        draggingCollider = true;
+        colliderDragStart = mouse;
+    }
+
+    if (draggingCollider)
+    {
+        const float dx = mouse.x - colliderDragStart.x;
+        const float dy = mouse.y - colliderDragStart.y;
+
+        if (std::abs(dx) > 2.0f || std::abs(dy) > 2.0f)
+        {
+            if (physics->colliderType == Physics::ColliderType::Box)
+            {
+                const float cx = (colliderDragStart.x + mouse.x) * 0.5f;
+                const float cy = (colliderDragStart.y + mouse.y) * 0.5f;
+
+                physics->size.x = std::max(0.1f, std::abs(dx) / scale);
+                physics->size.y = std::max(0.1f, std::abs(dy) / scale);
+
+                physics->collider.offset = { (cx - centre.x) / scale, (centre.y - cy) / scale };
+            }
+            else
+            {
+                physics->radius = std::sqrt(dx * dx + dy * dy) / scale;
+
+                physics->collider.offset = { (colliderDragStart.x - centre.x) / scale, (centre.y - colliderDragStart.y) / scale };
+            }
+        }
+
+        if (!ImGui::IsMouseDown(0)) draggingCollider = false;
+    }
+
+    // Right-click and drag to move the existing collider.
+    if (hovered && ImGui::IsMouseClicked(1))
+    {
+        movingCollider = true;
+        colliderDragStart = mouse;
+        colliderMoveOffset = physics->collider.offset;
+    }
+
+    if (movingCollider)
+    {
+        physics->collider.offset.x = colliderMoveOffset.x + (mouse.x - colliderDragStart.x) / scale;
+        physics->collider.offset.y = colliderMoveOffset.y - (mouse.y - colliderDragStart.y) / scale;
+
+        if (!ImGui::IsMouseDown(1)) movingCollider = false;
+    }
+
+    if (previousPhysics != *physics)  physicsDirty = true;
+}
+
+void AssetModule::drawColliderPreview(const ImVec2& origin)
+{
+    const SpriteDefinition* sprite = AssetManager::ResolveSprite(selectedType);
+    auto* physics = getSelectedPhysics();
+
+    if (!sprite || !physics || !physics->enabled || sprite->texturePath != draft.texturePath) return;
+
+    const float scale = previewZoom * sprite->pixelsPerWorldUnit;
+
+    const float centreX = origin.x + (sprite->x + sprite->width * 0.5f) * previewZoom;
+    const float centreY = origin.y + (sprite->y + sprite->height * 0.5f) * previewZoom;
+
+    const float x = centreX + physics->collider.offset.x * scale;
+    const float y = centreY - physics->collider.offset.y * scale;
+
+    ImDrawList* draw = ImGui::GetWindowDrawList();
+
+    const ImU32 outline = IM_COL32(40, 255, 100, 255);
+    const ImU32 fill = IM_COL32(40, 255, 100, 45);
+
+    if (physics->colliderType == Physics::ColliderType::Box)
+    {
+        const float halfWidth = physics->size.x * scale * 0.5f;
+        const float halfHeight = physics->size.y * scale * 0.5f;
+
+        const ImVec2 topLeft(x - halfWidth, y - halfHeight);
+        const ImVec2 bottomRight(x + halfWidth, y + halfHeight);
+
+        draw->AddRectFilled(topLeft, bottomRight, fill);
+        draw->AddRect(topLeft, bottomRight, outline, 0.0f, 0, 2.0f);
+    }
+    else
+    {
+        const float radius = physics->radius * scale;
+
+        if (radius > 0.0f)
+        {
+            draw->AddCircleFilled(ImVec2(x, y), radius, fill, 48);
+            draw->AddCircle(ImVec2(x, y), radius, outline, 48, 2.0f);
+        }
+    }
+
+    draw->AddCircleFilled(ImVec2(x, y), 3.0f, outline);
 }

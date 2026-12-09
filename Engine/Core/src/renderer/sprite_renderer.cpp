@@ -156,17 +156,11 @@ void SpriteRenderer::drawSpriteDefinition(const Entity& entity, const SpriteDefi
         glm::mat4(1.0f),
         glm::vec3(centreX, centreY, entity.layer * 0.01f)
     );
+    const float rotation = entity.runtimeRotation.value_or(static_cast<float>(entity.rotation));
 
-    model = glm::scale(
-        model,
-        glm::vec3(worldWidth, worldHeight, 1.0f)
-    );
+    model = glm::rotate(model, glm::radians(rotation), glm::vec3(0.0f, 0.0f, 1.0f));
 
-    model = glm::rotate(
-        model,
-        glm::radians(static_cast<float>(entity.rotation)),
-        glm::vec3(0.0f, 0.0f, 1.0f)
-    );
+    model = glm::scale(model, glm::vec3(worldWidth, worldHeight, 1.0f));
 
     const glm::mat4 mvp = projection * model;
 

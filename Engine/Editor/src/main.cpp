@@ -2,6 +2,7 @@
 #include <iostream>
 
 int main(int argc, char** argv) {
+
     try {
         Application app;
         app.run(argc > 1 ? argv[1] : ".");

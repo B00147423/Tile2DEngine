@@ -3,6 +3,8 @@
 #include <string>
 #include <cstddef>
 #include <vector>
+#include "physics/physics_component.h"
+#include <optional>
 
 struct Entity {
     bool operator==(const Entity&) const = default;
@@ -20,6 +22,11 @@ struct Entity {
     int rotation = 0;
     bool flipX = false;
     bool flipY = false;
+
+    std::optional<Physics::PhysicsComponent> physicsOverride;
+    std::optional<glm::vec2> runtimePosition;
+    std::optional<float> runtimeRotation;
+
 };
 
 bool entityDrawsBefore(const Entity& a, const Entity& b);

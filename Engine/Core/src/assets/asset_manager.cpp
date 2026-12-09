@@ -9,6 +9,7 @@
 std::unordered_map<std::string, TextureData> AssetManager::m_cpuTextures;
 std::unordered_map<std::string, GLuint> AssetManager::m_gpuTextures;
 std::vector<std::future<void>> AssetManager::m_loadingFutures;
+std::unordered_map<std::string, Physics::PhysicsComponent> AssetManager::regionPhysics;
 
 
 static std::mutex s_textureMutex;
@@ -76,6 +77,7 @@ void AssetManager::Shutdown() {
     sprites.clear();
     m_paintRegions.clear();
     autotileSets.clear();
+    regionPhysics.clear();
 }
 
 std::future<TextureData*> AssetManager::LoadTextureAsync(const std::string& path) {
@@ -282,6 +284,7 @@ std::vector<std::string> AssetManager::LoadProjectAssets(std::string& message) {
     sprites.clear();
     m_paintRegions.clear();
     autotileSets.clear();
+    regionPhysics.clear();
     message.clear();
 
     const std::filesystem::path folder("assets");
@@ -325,6 +328,16 @@ std::vector<std::string> AssetManager::LoadProjectAssets(std::string& message) {
         try {
             nlohmann::json root;
             input >> root;
+
+            // Load saved sprite-region physics.
+            if (root.contains("regionPhysics"))
+            {
+                for (const auto& [key, value] : root.at("regionPhysics").items())
+                {
+                    if (key.starts_with("@paint-region:"))
+                        regionPhysics[key] = Physics::Deserialize(value);
+                }
+            }
 
             if (root.contains("autotileSets") && root["autotileSets"].is_array()) {
                 for (const auto& item : root["autotileSets"]) {
@@ -385,7 +398,12 @@ std::vector<std::string> AssetManager::LoadProjectAssets(std::string& message) {
                 spriteDefinition.pivotX = item.value("pivotX", 0.0f);
                 spriteDefinition.pivotY = item.value("pivotY", 0.0f);
                 spriteDefinition.pixelsPerWorldUnit = item.value("pixelsPerWorldUnit", 1.0f);
-                spriteDefinition.terrainType = static_cast<TerrainType>(item.value("terrainType", 0) );
+                spriteDefinition.terrainType = static_cast<TerrainType>(item.value("terrainType", 0));
+
+                if (item.contains("physics"))
+                {
+                    spriteDefinition.physics = Physics::Deserialize(item.at("physics"));
+                }
 
                 if (!name.empty() && IsSpriteValid(spriteDefinition)) {
                     sprites[name] = spriteDefinition;
@@ -402,6 +420,8 @@ std::vector<std::string> AssetManager::LoadProjectAssets(std::string& message) {
                 error.what();
         }
     }
+
+
 
     return assetList;
 }
@@ -507,4 +527,29 @@ SpriteDefinition AssetManager::ResolveTerrainSprite(
     }
 
     return GetAutotileSprite(set, spriteIndex);
+}
+
+const Physics::PhysicsComponent* AssetManager::ResolvePhysics(const Entity& entity)
+{
+    if (entity.physicsOverride.has_value())
+        return &entity.physicsOverride.value();
+
+    if (entity.type.starts_with("@paint-region:"))
+    {
+        const auto found = regionPhysics.find(entity.type);
+
+        if (found != regionPhysics.end())
+            return &found->second;
+    }
+
+    const SpriteDefinition* sprite = ResolveSprite(entity.type);
+
+    if (!sprite) return nullptr;
+
+    return &sprite->physics;
+}
+
+Physics::PhysicsComponent& AssetManager::GetRegionPhysics(const std::string& name)
+{
+    return regionPhysics[name];
 }

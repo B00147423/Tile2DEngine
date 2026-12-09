@@ -2,7 +2,7 @@
 
 #include "scene/scene.h"
 #include <utility>
-
+#include "physics/physics_component.h"
 struct SpriteDefinition {
     std::string texturePath;
 
@@ -18,6 +18,7 @@ struct SpriteDefinition {
     float pixelsPerWorldUnit = 1.0f;
 
     TerrainType terrainType = TerrainType::Empty;
+    Physics::PhysicsComponent physics;
 };
 
 struct WorldBounds {

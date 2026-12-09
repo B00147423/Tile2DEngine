@@ -4,7 +4,7 @@
 #include "scene/scene.h"
 #include <nlohmann/json.hpp>
 #include <iostream>
-
+#include "physics/physics_serialization.h"
 using json = nlohmann::json;
 class SceneSerializer {
 public:

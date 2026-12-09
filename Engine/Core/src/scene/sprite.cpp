@@ -21,6 +21,11 @@ std::pair<float, float> spriteCentre(
     float cellWidth,
     float cellHeight) {
 
+    if (entity.runtimePosition.has_value())
+    {
+        return { entity.runtimePosition->x, entity.runtimePosition->y };
+    }
+
     const float scale = sprite.pixelsPerWorldUnit;
 
     // Anchor the sprite's bottom edge to the grid cell.
@@ -41,28 +46,26 @@ std::pair<float, float> spriteCentre(
     };
 }
 
-WorldBounds getSpriteWorldBounds(
-    const Entity& entity,
-    const SpriteDefinition& sprite,
-    float cellWidth,
-    float cellHeight) {
-
-    const auto [cx, cy] = spriteCentre(
-        entity, sprite, cellWidth, cellHeight
-    );
+WorldBounds getSpriteWorldBounds(const Entity& entity, const SpriteDefinition& sprite, float cellWidth, float cellHeight)
+{
+    const auto [cx, cy] = spriteCentre(entity, sprite, cellWidth, cellHeight);
 
     float halfWidth = sprite.width * 0.5f / sprite.pixelsPerWorldUnit;
+    float halfHeight = sprite.height * 0.5f / sprite.pixelsPerWorldUnit;
 
-    float halfHeight =sprite.height * 0.5f / sprite.pixelsPerWorldUnit;
+    const float rotation = entity.runtimeRotation.value_or(static_cast<float>(entity.rotation));
+    const float angle = glm::radians(rotation);
 
-    if (entity.rotation % 180 != 0) {
-        std::swap(halfWidth, halfHeight);
-    }
+    const float c = std::abs(std::cos(angle));
+    const float s = std::abs(std::sin(angle));
+
+    const float rotatedHalfWidth = halfWidth * c + halfHeight * s;
+    const float rotatedHalfHeight = halfWidth * s + halfHeight * c;
 
     return {
-        cx - halfWidth,
-        cx + halfWidth,
-        cy - halfHeight,
-        cy + halfHeight
+        cx - rotatedHalfWidth,
+        cx + rotatedHalfWidth,
+        cy - rotatedHalfHeight,
+        cy + rotatedHalfHeight
     };
 }

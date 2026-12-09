@@ -61,7 +61,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir)Editor\src;$(ProjectDir)vendor\imgui;$(ProjectDir)vendor\imgui\backends;$(ProjectDir)vendor\ImGuizmo;$(VcpkgRoot)installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Editor\src;$(ProjectDir)vendor\imgui;$(ProjectDir)vendor\imgui\backends;$(ProjectDir)vendor\ImGuizmo;$(VcpkgRoot)installed\x64-windows\include;$(SolutionDir)vendor\box2d\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
@@ -84,11 +84,14 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(VcpkgLibraryDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>glfw3dll.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(VcpkgLibraryDir);$(SolutionDir)vendor\box2d\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>glfw3dll.lib;opengl32.lib;box2dd.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Core\src\physics\physics_debug_renderer.cpp" />
+    <ClCompile Include="Core\src\physics\physics_world.cpp" />
+    <ClCompile Include="Core\src\physics\scene_physics.cpp" />
     <ClCompile Include="Core\src\scene\scene.cpp" />
     <ClCompile Include="Core\src\scene\sprite.cpp" />
     <ClCompile Include="Editor\src\application.cpp" />
@@ -111,6 +114,11 @@
     <ClCompile Include="vendor\ImGuizmo\ImGuizmo.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Core\src\physics\physics_component.h" />
+    <ClInclude Include="Core\src\physics\physics_debug_renderer.h" />
+    <ClInclude Include="Core\src\physics\physics_world.h" />
+    <ClInclude Include="Core\src\physics\physics_serialization.h" />
+    <ClInclude Include="Core\src\physics\scene_physics.h" />
     <ClInclude Include="Editor\src\application.h" />
     <ClInclude Include="Editor\src\autotile.h" />
     <ClInclude Include="Editor\src\editor.h" />
