@@ -1,4 +1,221 @@
 {
+  "animationSets": {
+    "@paint-region:[\"assets/IDLE.png\",32,32,32,48,0.0,0.0,1.0,0]": {
+      "clips": [
+        {
+          "frameDuration": 0.10000000149011612,
+          "frames": [
+            {
+              "height": 48,
+              "width": 32,
+              "x": 32,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 128,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 224,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 320,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 416,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 512,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 608,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 704,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 800,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 896,
+              "y": 32
+            }
+          ],
+          "name": "idle",
+          "texturePath": "assets/IDLE.png",
+          "type": 0
+        },
+        {
+          "frameDuration": 0.10000000149011612,
+          "frames": [
+            {
+              "height": 48,
+              "width": 32,
+              "x": 32,
+              "y": 32
+            }
+          ],
+          "name": "run",
+          "texturePath": "assets/RUN.png",
+          "type": 0
+        }
+      ],
+      "defaultClip": "idle"
+    },
+    "@paint-region:[\"assets/IDLE.png\",33,45,24,37,0.0,0.0,1.0,0]": {
+      "clips": [
+        {
+          "frameDuration": 0.10000000149011612,
+          "frames": [
+            {
+              "height": 37,
+              "width": 24,
+              "x": 33,
+              "y": 45
+            }
+          ],
+          "name": "idle",
+          "texturePath": "assets/IDLE.png",
+          "type": 0
+        }
+      ],
+      "defaultClip": "idle"
+    },
+    "@paint-region:[\"assets/RUN.png\",128,32,32,48,0.0,0.0,1.0,0]": {
+      "clips": [
+        {
+          "frameDuration": 0.10000000149011612,
+          "frames": [
+            {
+              "height": 48,
+              "width": 32,
+              "x": 32,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 32,
+              "x": 128,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 48,
+              "x": 224,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 48,
+              "x": 320,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 48,
+              "x": 416,
+              "y": 32
+            },
+            {
+              "height": 48,
+              "width": 48,
+              "x": 512,
+              "y": 32
+            },
+            {
+              "height": 32,
+              "width": 48,
+              "x": 608,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 32,
+              "x": 704,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 48,
+              "x": 784,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 32,
+              "x": 896,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 48,
+              "x": 992,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 48,
+              "x": 1088,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 48,
+              "x": 1184,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 48,
+              "x": 1280,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 32,
+              "x": 1376,
+              "y": 48
+            },
+            {
+              "height": 32,
+              "width": 32,
+              "x": 1472,
+              "y": 48
+            }
+          ],
+          "name": "run",
+          "texturePath": "assets/RUN.png",
+          "type": 0
+        }
+      ],
+      "defaultClip": "run"
+    }
+  },
   "autotileSets": [
     {
       "columns": 12,
@@ -87,6 +304,1098 @@
     }
   ],
   "regionPhysics": {
+    "@paint-region:[\"assets/IDLE.png\",11,22,211,73,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",128,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",224,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",32,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",320,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",33,45,24,37,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",35,45,24,41,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",37,45,21,39,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",416,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",512,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",528,64,16,16,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",608,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",704,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",800,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/IDLE.png\",896,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",1088,48,48,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",112,32,32,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",1184,48,48,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",128,32,16,16,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",128,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",1280,48,48,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",1376,48,32,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",1472,48,32,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",224,32,48,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",32,32,32,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",320,16,48,64,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",320,32,48,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",336,32,16,16,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",416,32,48,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",512,32,48,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",608,48,48,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",704,48,32,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",784,32,48,48,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",784,48,16,16,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",784,48,48,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",896,48,32,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",976,48,48,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",992,48,16,16,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
+    "@paint-region:[\"assets/RUN.png\",992,48,48,32,0.0,0.0,1.0,0]": {
+      "body": {
+        "angularDamping": 0.0,
+        "fixedRotation": false,
+        "gravityScale": 1.0,
+        "linearDamping": 0.0,
+        "rotation": 0.0,
+        "type": 2
+      },
+      "collider": {
+        "categoryBits": 1,
+        "density": 1.0,
+        "enableContactEvents": true,
+        "enableSensorEvents": true,
+        "friction": 0.30000001192092896,
+        "groupIndex": 0,
+        "isSensor": false,
+        "maskBits": 18446744073709551615,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "restitution": 0.0
+      },
+      "colliderType": 0,
+      "enabled": false,
+      "height": 16.0,
+      "radius": 8.0,
+      "width": 16.0
+    },
     "@paint-region:[\"assets/tile-B-01.png\",0,0,96,112,0.0,0.0,1.0,0]": {
       "body": {
         "angularDamping": 0.0,

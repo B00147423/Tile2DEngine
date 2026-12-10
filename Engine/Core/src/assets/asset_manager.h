@@ -13,6 +13,8 @@
 #include <unordered_set>
 #include "physics/physics_component.h"
 #include "physics/physics_serialization.h"
+#include "animation/animation_clip.h"
+#include "animation/animation_serialization.h"
 struct AutotileSet {
     std::string name;
     std::string textureName;
@@ -48,6 +50,11 @@ public:
     static bool IsSpriteValid(const SpriteDefinition& sprite);
     static std::map<std::string, SpriteDefinition> sprites;
     static std::unordered_map<std::string, Physics::PhysicsComponent> regionPhysics;
+
+	//animation clips
+    static std::unordered_map<std::string, Animation::AnimationSet> animationSets;
+    static const Animation::AnimationSet* ResolveAnimations(const std::string& spriteKey);
+    static bool IsAnimationClipValid(const std::string& spriteKey, const Animation::AnimationClip& clip);
 
     inline static std::unordered_map<std::string, AutotileSet> autotileSets;
     static SpriteDefinition GetAutotileSprite(const AutotileSet& set, int index);

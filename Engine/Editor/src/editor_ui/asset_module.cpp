@@ -52,6 +52,13 @@ bool AssetModule::valid(const SpriteDefinition& s) const {
 
 void AssetModule::initialise() {
     selectedType.clear();
+    animationTarget.clear();
+    selectedAnimation.clear();
+
+    previewClip.reset();
+    animationPreview = Animation::Animation{};
+
+    animationDirty = false;
     if (!assetList.empty()) chooseTexture(assetList.front());
 }
 
@@ -108,6 +115,13 @@ bool AssetModule::saveDefinitions() {
     for (const auto& [key, physics] : AssetManager::regionPhysics)
     {
         root["regionPhysics"][key] = Physics::Serialize(physics);
+    }
+
+    root["animationSets"] = nlohmann::json::object();
+
+    for (const auto& [key, set] : AssetManager::animationSets)
+    {
+        root["animationSets"][key] = Animation::Serialize(set);
     }
 
     std::ofstream output("assets/sprites.json");
@@ -628,12 +642,17 @@ void AssetModule::renderEditorWindow()
         //);
 
         renderPhysicsEditor();
+        renderAnimationEditor();
 
-        if (physicsDirty && !draggingCollider && !movingCollider && !ImGui::IsAnyItemActive())
+        if ((physicsDirty || animationDirty) && !draggingCollider && !movingCollider && !ImGui::IsAnyItemActive())
         {
             if (saveDefinitions())
+            {
                 physicsDirty = false;
+                animationDirty = false;
+            }
         }
+
         //if (ImGui::Button("Save definitions")) {
         //    saveDefinitions();
         //}
@@ -1160,4 +1179,306 @@ void AssetModule::drawColliderPreview(const ImVec2& origin)
     }
 
     draw->AddCircleFilled(ImVec2(x, y), 3.0f, outline);
+}
+
+void AssetModule::renderAnimationEditor()
+{
+    if (!ImGui::CollapsingHeader("Animations"))
+        return;
+
+    const auto* selectedSprite = AssetManager::ResolveSprite(selectedType);
+
+    if (ImGui::Button("Use selected sprite as animation target"))
+    {
+        if (selectedSprite && valid(*selectedSprite) && selectedSprite->terrainType == TerrainType::Empty)
+        {
+            animationTarget = selectedType;
+            selectedAnimation.clear();
+            previewClip.reset();
+            animationPreview.Stop();
+        }
+        else
+        {
+            message = "Select a valid object sprite first.";
+        }
+    }
+
+    if (animationTarget.empty())
+    {
+        ImGui::TextWrapped("Select the base sprite and set it as the animation target.");
+        return;
+    }
+
+    const auto* baseSprite = AssetManager::ResolveSprite(animationTarget);
+
+    if (!baseSprite || !valid(*baseSprite))
+    {
+        ImGui::TextUnformatted("Invalid animation target.");
+        return;
+    }
+
+    ImGui::Text("Target: %s", baseSprite->texturePath.c_str());
+    ImGui::Text("Frame size: %d x %d", baseSprite->width, baseSprite->height);
+
+    auto& set = AssetManager::animationSets[animationTarget];
+
+    ImGui::InputText("Animation name", animationName, sizeof(animationName));
+
+    if (ImGui::Button("Create animation"))
+    {
+        const std::string name = animationName;
+
+        if (name.empty())
+        {
+            message = "Enter an animation name.";
+        }
+        else if (set.clips.contains(name))
+        {
+            message = "Animation already exists.";
+        }
+        else if (!valid(draft))
+        {
+            message = "Select a valid frame matching the target sprite dimensions.";
+        }
+        else
+        {
+            Animation::AnimationClip clip;
+
+            clip.name = name;
+            clip.texturePath = draft.texturePath;
+            clip.frameDuration = 0.1f;
+            clip.type = Animation::AnimationType::REPEATING;
+
+            clip.frames.push_back({
+                draft.x,
+                draft.y,
+                draft.width,
+                draft.height
+                });
+
+            if (AssetManager::IsAnimationClipValid(animationTarget, clip))
+            {
+                set.clips[name] = std::make_shared<const Animation::AnimationClip>(clip);
+
+                selectedAnimation = name;
+
+                if (set.clips.size() == 1)
+                    set.defaultClip = name;
+
+                animationDirty = true;
+            }
+        }
+    }
+
+    if (!set.clips.contains(selectedAnimation))
+    {
+        selectedAnimation.clear();
+
+        if (!set.clips.empty())
+            selectedAnimation = set.clips.begin()->first;
+    }
+
+    if (ImGui::BeginCombo("Animations##ClipSelector", selectedAnimation.empty() ? "None" : selectedAnimation.c_str()))
+    {
+        for (const auto& [name, clip] : set.clips)
+        {
+            if (ImGui::Selectable(name.c_str(), selectedAnimation == name))
+            {
+                selectedAnimation = name;
+                previewClip.reset();
+            }
+        }
+
+        ImGui::EndCombo();
+    }
+
+    if (selectedAnimation.empty()) return;
+
+    auto found = set.clips.find(selectedAnimation);
+
+    if (found == set.clips.end() || !found->second) return;
+
+    Animation::AnimationClip edited = *found->second;
+    ImGui::Text("Animation texture: %s", edited.texturePath.c_str());
+
+    bool changed = false;
+
+    if (ImGui::DragFloat("Frame duration", &edited.frameDuration, 0.005f, 0.01f, 10.0f, "%.3f seconds", ImGuiSliderFlags_AlwaysClamp))
+    {
+        changed = true;
+    }
+
+    bool looping = edited.type == Animation::AnimationType::REPEATING;
+
+    if (ImGui::Checkbox("Loop animation", &looping))
+    {
+        edited.type = looping ? Animation::AnimationType::REPEATING : Animation::AnimationType::ONESHOT;
+
+        changed = true;
+    }
+
+    bool isDefault = set.defaultClip == selectedAnimation;
+
+    if (ImGui::Checkbox("Default animation", &isDefault))
+    {
+        set.defaultClip = isDefault ? selectedAnimation : "";
+
+        animationDirty = true;
+    }
+
+    ImGui::Separator();
+
+    ImGui::TextWrapped("Select a frame on the sprite sheet, then add it to this animation.");
+
+    if (ImGui::Button("Add selected frame"))
+    {
+        if (valid(draft) && draft.texturePath == edited.texturePath)
+        {
+            edited.frames.push_back({
+                draft.x,
+                draft.y,
+                draft.width,
+                draft.height
+                });
+
+            changed = true;
+        }
+        else
+        {
+            message = "Select a valid frame from the animation texture.";
+        }
+    }
+
+    ImGui::Text("Frames: %d", static_cast<int>(edited.frames.size()));
+
+    for (std::size_t i = 0; i < edited.frames.size(); ++i)
+    {
+        ImGui::PushID(static_cast<int>(i));
+
+        const auto& frame = edited.frames[i];
+
+        ImGui::Text("%d: X %d Y %d", static_cast<int>(i + 1), frame.x, frame.y);
+
+        ImGui::SameLine();
+
+        if (ImGui::SmallButton("Up") && i > 0)
+        {
+            std::swap(edited.frames[i], edited.frames[i - 1]);
+            changed = true;
+
+            ImGui::PopID();
+            break;
+        }
+
+        ImGui::SameLine();
+
+        if (ImGui::SmallButton("Down") && i + 1 < edited.frames.size())
+        {
+            std::swap(edited.frames[i], edited.frames[i + 1]);
+            changed = true;
+
+            ImGui::PopID();
+            break;
+        }
+
+        ImGui::SameLine();
+
+        if (ImGui::SmallButton("Remove") && edited.frames.size() > 1)
+        {
+            edited.frames.erase(edited.frames.begin() + i);
+            changed = true;
+
+            ImGui::PopID();
+            break;
+        }
+
+        ImGui::PopID();
+    }
+
+    if (changed)
+    {
+        if (AssetManager::IsAnimationClipValid(animationTarget, edited))
+        {
+            found->second = std::make_shared<const Animation::AnimationClip>(edited);
+
+            animationDirty = true;
+        }
+        else
+        {
+            message = "Invalid animation settings.";
+        }
+    }
+
+    ImGui::Separator();
+
+    if (ImGui::Button("Delete animation"))
+    {
+        if (set.defaultClip == selectedAnimation)
+            set.defaultClip.clear();
+
+        set.clips.erase(selectedAnimation);
+
+        selectedAnimation.clear();
+        previewClip.reset();
+        animationPreview.Stop();
+
+        animationDirty = true;
+
+        return;
+    }
+
+    ImGui::Separator();
+    ImGui::TextUnformatted("Animation preview");
+
+    const auto& currentClip = found->second;
+
+    if (previewClip != currentClip)
+    {
+        previewClip = currentClip;
+
+        auto frames = std::shared_ptr<const std::vector<Animation::AnimationFrame>>(previewClip, &previewClip->frames);
+
+        animationPreview = Animation::Animation(frames, previewClip->frameDuration, previewClip->type);
+    }
+
+    if (ImGui::Button("Play"))
+        animationPreview.Play();
+
+    ImGui::SameLine();
+
+    if (ImGui::Button("Pause"))
+        animationPreview.Pause();
+
+    ImGui::SameLine();
+
+    if (ImGui::Button("Stop"))
+        animationPreview.Stop();
+
+    animationPreview.Update(ImGui::GetIO().DeltaTime);
+
+    const auto frame = animationPreview.GetFrame();
+
+    const auto* texture = AssetManager::GetTextureData(currentClip->texturePath);
+    const auto textureID = AssetManager::GetGPUHandle(currentClip->texturePath);
+
+    if (texture && textureID != 0 && frame.width > 0 && frame.height > 0)
+    {
+        const float tw = static_cast<float>(texture->width);
+        const float th = static_cast<float>(texture->height);
+
+        const float u0 = frame.x / tw;
+        const float u1 = (frame.x + frame.width) / tw;
+
+        const float v0 = 1.0f - frame.y / th;
+        const float v1 = 1.0f - (frame.y + frame.height) / th;
+
+        const float scale = std::min(200.0f / frame.width, 200.0f / frame.height);
+
+        ImGui::Image((ImTextureID)(intptr_t)textureID, ImVec2(frame.width * scale, frame.height * scale), ImVec2(u0, v0), ImVec2(u1, v1));
+    }
+
+    ImGui::Text("Current frame: %d / %d", static_cast<int>(animationPreview.GetCurrentFrame() + 1), static_cast<int>(currentClip->frames.size()));
+
+    if (!message.empty())
+        ImGui::TextWrapped("%s", message.c_str());
 }

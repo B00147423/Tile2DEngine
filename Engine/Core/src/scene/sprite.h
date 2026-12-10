@@ -3,6 +3,7 @@
 #include "scene/scene.h"
 #include <utility>
 #include "physics/physics_component.h"
+
 struct SpriteDefinition {
     std::string texturePath;
 

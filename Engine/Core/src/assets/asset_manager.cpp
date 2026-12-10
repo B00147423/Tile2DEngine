@@ -10,7 +10,7 @@ std::unordered_map<std::string, TextureData> AssetManager::m_cpuTextures;
 std::unordered_map<std::string, GLuint> AssetManager::m_gpuTextures;
 std::vector<std::future<void>> AssetManager::m_loadingFutures;
 std::unordered_map<std::string, Physics::PhysicsComponent> AssetManager::regionPhysics;
-
+std::unordered_map<std::string, Animation::AnimationSet> AssetManager::animationSets;
 
 static std::mutex s_textureMutex;
 
@@ -78,6 +78,7 @@ void AssetManager::Shutdown() {
     m_paintRegions.clear();
     autotileSets.clear();
     regionPhysics.clear();
+	animationSets.clear();
 }
 
 std::future<TextureData*> AssetManager::LoadTextureAsync(const std::string& path) {
@@ -285,7 +286,9 @@ std::vector<std::string> AssetManager::LoadProjectAssets(std::string& message) {
     m_paintRegions.clear();
     autotileSets.clear();
     regionPhysics.clear();
+    animationSets.clear();
     message.clear();
+    
 
     const std::filesystem::path folder("assets");
     std::vector<std::future<TextureData*>> loads;
@@ -384,7 +387,8 @@ std::vector<std::string> AssetManager::LoadProjectAssets(std::string& message) {
                 return assetList;
             }
             sprites.clear();
-            for (const auto& item : root.at("sprites")) {
+            for (const auto& item : root.at("sprites")) 
+            {
                 const std::string name = item.at("name").get<std::string>();
 
                 SpriteDefinition spriteDefinition;
@@ -412,6 +416,39 @@ std::vector<std::string> AssetManager::LoadProjectAssets(std::string& message) {
                     message = "Skipped an invalid sprite definition.";
                 }
             }
+
+            if (root.contains("animationSets") && root["animationSets"].is_object())
+            {
+                for (const auto& [key, value] : root["animationSets"].items())
+                {
+                    try
+                    {
+                        auto set = Animation::Deserialize(value);
+
+                        for (auto it = set.clips.begin(); it != set.clips.end();)
+                        {
+                            if (!it->second || !IsAnimationClipValid(key, *it->second))
+                            {
+                                it = set.clips.erase(it);
+                            }
+                            else
+                            {
+                                ++it;
+                            }
+                        }
+
+                        if (!set.defaultClip.empty() && !set.clips.contains(set.defaultClip))
+                            set.defaultClip.clear();
+
+                        if (!set.clips.empty())
+                            animationSets[key] = std::move(set);
+                    }
+                    catch (const nlohmann::json::exception&)
+                    {
+                        message = "Skipped an invalid animation definition.";
+                    }
+                }
+            }
         }
 
         catch (const nlohmann::json::exception& error) {
@@ -420,7 +457,6 @@ std::vector<std::string> AssetManager::LoadProjectAssets(std::string& message) {
                 error.what();
         }
     }
-
 
 
     return assetList;
@@ -552,4 +588,46 @@ const Physics::PhysicsComponent* AssetManager::ResolvePhysics(const Entity& enti
 Physics::PhysicsComponent& AssetManager::GetRegionPhysics(const std::string& name)
 {
     return regionPhysics[name];
+}
+
+const Animation::AnimationSet* AssetManager::ResolveAnimations(const std::string& spriteKey)
+{
+    const auto found = animationSets.find(spriteKey);
+
+    if (found == animationSets.end())
+        return nullptr;
+
+    return &found->second;
+}
+
+bool AssetManager::IsAnimationClipValid(const std::string& spriteKey, const Animation::AnimationClip& clip)
+{
+    const auto* baseSprite = ResolveSprite(spriteKey);
+
+    if (!baseSprite || !IsSpriteValid(*baseSprite)) return false;
+
+    if (baseSprite->terrainType != TerrainType::Empty) return false;
+
+    if (clip.name.empty() || clip.texturePath.empty() || clip.frames.empty()) return false;
+
+    if (!std::isfinite(clip.frameDuration) || clip.frameDuration <= 0.0f)  return false;
+
+    if (clip.type != Animation::AnimationType::REPEATING && clip.type != Animation::AnimationType::ONESHOT) return false;
+
+    const auto* texture = GetTextureData(clip.texturePath);
+
+    if (!texture) return false;
+
+    for (const auto& frame : clip.frames)
+    {
+        if (frame.x < 0 || frame.y < 0 || frame.width <= 0 || frame.height <= 0) return false;
+
+        //if (frame.width != baseSprite->width || frame.height != baseSprite->height)  return false;
+
+        if (frame.width > texture->width || frame.height > texture->height) return false;
+
+        if (frame.x > texture->width - frame.width || frame.y > texture->height - frame.height) return false;
+    }
+
+    return true;
 }

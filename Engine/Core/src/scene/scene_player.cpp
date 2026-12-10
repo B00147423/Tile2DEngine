@@ -1,10 +1,4 @@
 #include "scene/scene_player.h"
-#include "renderer/sprite_renderer.h"
-#include "scene/scene_serializer.h"
-#include "assets/asset_manager.h"
-#include <algorithm>
-#include <cmath>
-#include <filesystem>
 
 ScenePlayer::ScenePlayer(SpriteRenderer& renderer) : m_renderer(renderer) {}
 
@@ -16,7 +10,7 @@ bool ScenePlayer::loadMainScene(const std::string& mainScenePath, std::string& e
         return false;
     }
     if (!std::isfinite(scene.gameViewWidth) || scene.gameViewWidth <= 0 ||
-        !std::isfinite(scene.gameViewHeight) || scene.gameViewHeight <= 0 ||
+         !std::isfinite(scene.gameViewHeight) || scene.gameViewHeight <= 0 ||
         !std::isfinite(scene.grid.cellWidth) || scene.grid.cellWidth <= 0 ||
         !std::isfinite(scene.grid.cellHeight) || scene.grid.cellHeight <= 0) {
         error = "Main scene has invalid dimensions.";
@@ -26,16 +20,20 @@ bool ScenePlayer::loadMainScene(const std::string& mainScenePath, std::string& e
         entityDrawsBefore);
     scene.name = std::filesystem::path(mainScenePath).stem().string();
     runtimeScene = std::move(scene);
+
     m_physics.Build(runtimeScene);
+    m_animations.Build(runtimeScene);
 
     const auto bounds = runtimeScene.terrainBounds();
     runtimeCamera.setPosition(
         (bounds.left + runtimeScene.grid.cols * 0.5f) * runtimeScene.grid.cellWidth,
         (bounds.bottom + runtimeScene.grid.rows * 0.5f) * runtimeScene.grid.cellHeight);
+
     runtimeCamera.setZoom(1.0f);
     runtimeScene.gameViewWidth = runtimeScene.grid.cols * runtimeScene.grid.cellWidth;
     runtimeScene.gameViewHeight = runtimeScene.grid.rows * runtimeScene.grid.cellHeight;
     runtimeCamera.setVirtualSize(runtimeScene.gameViewWidth, runtimeScene.gameViewHeight);
+
     error.clear();
     loaded = true;
     return true;
@@ -48,6 +46,7 @@ void ScenePlayer::update(float deltaSeconds) {
     if (!loaded) return;
 
     m_physics.Update(runtimeScene, deltaSeconds);
+	m_animations.Update(runtimeScene, deltaSeconds);
 }
 
 void ScenePlayer::render(int width, int height) {
@@ -72,4 +71,5 @@ void ScenePlayer::stop() {
     runtimeScene = Scene{};
     loaded = false;
     m_physics.Clear();
+    m_animations.Clear();
 }

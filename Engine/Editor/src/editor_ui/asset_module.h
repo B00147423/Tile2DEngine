@@ -2,7 +2,7 @@
 
 #include "editor_ui/editor_imgui_modules.h"
 #include "scene/sprite.h"
-
+#include "animation/animation_serialization.h"
 #include <map>
 #include <string>
 #include <vector>
@@ -10,6 +10,8 @@
 #include "assets/asset_manager.h"
 #include "scene/scene.h"
 #include "physics/physics_serialization.h"
+#include "animation/animator.h"
+
 struct AssetModule : public EditorImguiModules<AssetModule> {
     std::vector<std::string>& assetList;
     std::string& selectedType;
@@ -58,6 +60,22 @@ struct AssetModule : public EditorImguiModules<AssetModule> {
     void handleColliderEditing(const ImVec2& origin, bool hovered);
     void drawColliderPreview(const ImVec2& origin);
 
+    //animation
+
+    bool animationDirty = false;
+    std::string animationTarget;
+    std::string selectedAnimation;
+
+    char animationName[128] = "idle";
+
+    Animation::Animation animationPreview;
+
+    std::shared_ptr<const Animation::AnimationClip> previewClip;
+
+    void renderAnimationEditor();
+	//end animation 
+    // 
+    // 
 	//CONSTRUCTOR
     AssetModule(
  std::vector<std::string>& assets,

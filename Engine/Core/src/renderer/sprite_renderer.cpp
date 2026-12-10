@@ -111,16 +111,34 @@ void SpriteRenderer::drawScene(const Scene& scene, const glm::mat4& projection,
     if (preview) drawSprite(*preview, projection, cellWidth, cellHeight, 0.45f);
 }
 
-void SpriteRenderer::drawSprite(const Entity& entity,const glm::mat4& projection,float gridWidth, float gridHeight, float opacity) 
+void SpriteRenderer::drawSprite(const Entity& entity, const glm::mat4& projection, float gridWidth, float gridHeight, float opacity)
 {
     const auto* sprite = AssetManager::ResolveSprite(entity.type);
 
     if (!sprite)
         return;
 
+    if (entity.runtimeAnimationFrame.has_value())
+    {
+        const auto& animation = *entity.runtimeAnimationFrame;
+
+        SpriteDefinition animatedSprite = *sprite;
+
+        animatedSprite.texturePath = animation.texturePath;
+        animatedSprite.x = animation.frame.x;
+        animatedSprite.y = animation.frame.y;
+        animatedSprite.width = animation.frame.width;
+        animatedSprite.height = animation.frame.height;
+
+        if (AssetManager::IsSpriteValid(animatedSprite))
+        {
+            drawSpriteDefinition(entity, animatedSprite, projection, gridWidth, gridHeight, opacity);
+            return;
+        }
+    }
+
     drawSpriteDefinition(entity, *sprite, projection, gridWidth, gridHeight, opacity);
 }
-
 void SpriteRenderer::drawSpriteDefinition(const Entity& entity, const SpriteDefinition& sprite, const glm::mat4& projection, float gridWidth, float gridHeight, float opacity) 
 {
 

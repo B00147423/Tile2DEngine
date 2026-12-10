@@ -5,7 +5,7 @@
 #include <vector>
 #include "physics/physics_component.h"
 #include <optional>
-
+#include "animation/animation_clip.h"
 struct Entity {
     bool operator==(const Entity&) const = default;
 
@@ -26,6 +26,8 @@ struct Entity {
     std::optional<Physics::PhysicsComponent> physicsOverride;
     std::optional<glm::vec2> runtimePosition;
     std::optional<float> runtimeRotation;
+
+    std::optional<Animation::RuntimeAnimationFrame> runtimeAnimationFrame;
 
 };
 
